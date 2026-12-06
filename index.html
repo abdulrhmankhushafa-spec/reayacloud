@@ -20,6 +20,7 @@
       color: #0f172a;
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     h1, h2, h3, h4, .font-display {
       font-family: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif !important;
@@ -27,27 +28,27 @@
     }
     .hero-surface {
       background:
-        radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.26) 0%, transparent 42%),
-        radial-gradient(circle at 12% 82%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
-        linear-gradient(135deg, #061527 0%, #0c2d48 52%, #0f4c75 100%);
+        radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 12% 82%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
+        linear-gradient(135deg, #051322 0%, #0a2540 52%, #0c4a6e 100%);
     }
     .glass-pill {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
     .card-elevated {
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
     }
     .card-elevated:hover {
       transform: translateY(-4px);
-      box-shadow: 0 20px 38px -12px rgba(10, 37, 64, 0.14);
-      border-color: #bae6fd;
+      box-shadow: 0 22px 42px -12px rgba(10, 37, 64, 0.15);
+      border-color: #5eead4;
     }
     .nav-active {
       background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
       color: #ffffff !important;
-      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.28);
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
     }
     .time-slot.selected {
       background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
@@ -59,6 +60,40 @@
       direction: ltr;
       unicode-bidi: isolate;
       display: inline-block;
+    }
+    /* Dark Mode Overrides */
+    body.dark-theme {
+      background-color: #07111e !important;
+      color: #e2e8f0 !important;
+    }
+    body.dark-theme header {
+      background-color: rgba(10, 25, 47, 0.95) !important;
+      border-color: #1e293b !important;
+    }
+    body.dark-theme .bg-white {
+      background-color: #0f1d32 !important;
+      border-color: #1e293b !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-theme .bg-slate-50 {
+      background-color: #162640 !important;
+      border-color: #263859 !important;
+    }
+    body.dark-theme .text-slate-900,
+    body.dark-theme .text-slate-800,
+    body.dark-theme .text-slate-700 {
+      color: #f1f5f9 !important;
+    }
+    body.dark-theme .text-slate-600,
+    body.dark-theme .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    body.dark-theme input,
+    body.dark-theme select,
+    body.dark-theme textarea {
+      background-color: #0b1626 !important;
+      border-color: #263859 !important;
+      color: #f8fafc !important;
     }
     @media print {
       body * {
@@ -81,7 +116,7 @@
 <body class="min-h-screen flex flex-col text-slate-900">
 
   <!-- Top Utility Bar -->
-  <div class="bg-[#061527] text-slate-200 text-xs py-2.5 px-4 border-b border-slate-800/80">
+  <div class="bg-[#051322] text-slate-200 text-xs py-2.5 px-4 border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
       <div class="flex flex-wrap items-center gap-4">
         <span class="inline-flex items-center gap-2 font-semibold text-teal-400">
@@ -94,8 +129,11 @@
         <span class="hidden lg:inline text-slate-300">مواعيد العيادات: السبت - الخميس (8:00 ص - 10:00 م)</span>
       </div>
 
-      <!-- User Session, Emergency & Role Status -->
+      <!-- User Session, Theme Switcher, Emergency & Role Status -->
       <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="toggleDarkMode()" id="themeToggleBtn" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-2.5 py-1 rounded-lg font-bold transition text-[11px]">
+          الوضع الليلي
+        </button>
         <button type="button" onclick="openEmergencyModal()" class="bg-rose-600 hover:bg-rose-500 text-white px-3 py-1 rounded-lg font-bold transition shadow-xs flex items-center gap-1.5">
           <span>!</span> طلب إسعاف وطوارئ
         </button>
@@ -170,7 +208,7 @@
               <span class="w-2 h-2 rounded-full bg-teal-400"></span>
               رعاية طبية بمعايير عالمية وكادر استشاري متكامل
             </div>
-            <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-bold leading-[1.4]">
+            <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-bold leading-[1.42]">
               صحتك أولويتنا.. <span class="text-teal-300">احجز موعدك الطبي واستعرض نتائج فحوصاتك بكل سهولة</span>
             </h2>
             <p class="text-slate-200/95 text-sm sm:text-base leading-relaxed max-w-2xl">
@@ -643,7 +681,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-4 bg-white/10 rounded-2xl p-3.5 border border-white/20 text-center">
+          <div class="grid grid-cols-4 gap-3 bg-white/10 rounded-2xl p-3.5 border border-white/20 text-center">
             <div class="px-2">
               <div class="text-xs text-sky-200">ضغط الدم</div>
               <div class="text-sm font-bold ltr font-display">120/80</div>
@@ -652,9 +690,44 @@
               <div class="text-xs text-sky-200">نبض القلب</div>
               <div class="text-sm font-bold ltr font-display">74 bpm</div>
             </div>
-            <div class="px-2">
+            <div class="px-2 border-l border-white/20">
               <div class="text-xs text-sky-200">السكر الصائم</div>
               <div class="text-sm font-bold ltr font-display">92 mg/dL</div>
+            </div>
+            <div class="px-2">
+              <div class="text-xs text-sky-200">الأكسجين</div>
+              <div class="text-sm font-bold ltr font-display">99% SpO2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Health Indicators Gauges -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-600">الهيموجلوبين (قوة الدم)</span>
+              <span class="ltr text-teal-700">14.6 g/dL (طبيعي)</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-teal-500 h-full rounded-full" style="width: 86%"></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-600">مخزون فيتامين د (Vitamin D3)</span>
+              <span class="ltr text-sky-700">34 ng/mL (ممتاز)</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-sky-500 h-full rounded-full" style="width: 78%"></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-600">السكر التراكمي (HbA1c)</span>
+              <span class="ltr text-emerald-700">5.3% (مثالي)</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-emerald-500 h-full rounded-full" style="width: 90%"></div>
             </div>
           </div>
         </div>
@@ -974,10 +1047,10 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toastNotification" class="fixed bottom-5 left-5 bg-[#061527] text-white px-5 py-3.5 rounded-xl shadow-2xl border-r-4 border-teal-400 text-sm font-bold z-50 hidden max-w-sm"></div>
+  <div id="toastNotification" class="fixed bottom-5 left-5 bg-[#051322] text-white px-5 py-3.5 rounded-xl shadow-2xl border-r-4 border-teal-400 text-sm font-bold z-50 hidden max-w-sm"></div>
 
   <!-- Footer -->
-  <footer class="bg-[#061527] text-slate-300 pt-12 pb-8 px-4 mt-12 border-t border-slate-800">
+  <footer class="bg-[#051322] text-slate-300 pt-12 pb-8 px-4 mt-12 border-t border-slate-800">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
       <div class="md:col-span-2 space-y-3">
         <div class="flex items-center gap-3">
@@ -1007,8 +1080,8 @@
       </div>
     </div>
     <div class="max-w-7xl mx-auto pt-6 border-t border-slate-800/80 flex flex-wrap justify-between items-center gap-4 text-xs text-slate-400">
-      <div>جميع الحقوق محفوظة &copy; 2026 مجمع رعاية الطبي التخصصي.</div>
-      <div>تطوير وإعداد: <strong class="text-white">عبدالرحمن نبيل خشافة</strong></div>
+      <div>كلية الهندسة وتقنية المعلومات – قسم تقنية المعلومات (IT3 - 2026)</div>
+      <div>إعداد الطالب: <strong class="text-white">عبدالرحمن نبيل خشافة</strong> | إشراف الأستاذ: <strong class="text-white">أ. أنور سكران</strong></div>
     </div>
   </footer>
 
@@ -1029,14 +1102,14 @@
       currentRole: "patient",
       currentUserName: "عبدالرحمن نبيل خشافة",
       departments: [
-        { name: "القلب والأوعية الدموية", desc: "تخطيط القلب، الإيكو، القسطرة التشخيصية، ومتابعة ضغط الدم والشرايين", count: "4 استشاريين", color: "bg-rose-50 text-rose-600 border-rose-200" },
-        { name: "طب الأطفال وحديثي الولادة", desc: "متابعة النمو والتغذية، التطعيمات، وعلاج أمراض وحساسية الأطفال", count: "5 أطباء", color: "bg-sky-50 text-sky-600 border-sky-200" },
-        { name: "جراحة العظام والمفاصل", desc: "علاج الكسور، خشونة الركبة والعمود الفقري، وإصابات الملاعب", count: "4 استشاريين", color: "bg-amber-50 text-amber-600 border-amber-200" },
-        { name: "الباطنية والجهاز الهضمي", desc: "تشخيص وعلاج أمراض المعدة والقولون والكبد والسكري والغدد الصماء", count: "6 أطباء", color: "bg-teal-50 text-teal-600 border-teal-200" },
-        { name: "الجلدية والتجميل والليزر", desc: "علاج الأمراض الجلدية المزمنة، العناية بالبشرة، والليزر العلاجي", count: "3 أخصائيين", color: "bg-purple-50 text-purple-600 border-purple-200" },
-        { name: "طب وجراحة العيون", desc: "فحص النظر وقاع العين، علاج الشبكية، والمياه البيضاء والزرقاء", count: "3 استشاريين", color: "bg-indigo-50 text-indigo-600 border-indigo-200" },
-        { name: "المختبر والتحاليل الطبية", desc: "فحوصات الدم الشاملة، الهرمونات، الفيتامينات، والمؤشرات الحيوية", count: "24/7", color: "bg-emerald-50 text-emerald-600 border-emerald-200" },
-        { name: "مركز الأشعة التشخيصية", desc: "الأشعة السينية الرقمية، المقطعية، والموجات فوق الصوتية (السونار)", count: "24/7", color: "bg-blue-50 text-blue-600 border-blue-200" }
+        { name: "القلب والأوعية الدموية", desc: "تخطيط القلب، الإيكو، القسطرة التشخيصية، ومتابعة ضغط الدم والشرايين", count: "4 استشاريين", wait: "8 دقائق", floor: "الطابق 2", color: "bg-rose-50 text-rose-600 border-rose-200" },
+        { name: "طب الأطفال وحديثي الولادة", desc: "متابعة النمو والتغذية، التطعيمات، وعلاج أمراض وحساسية الأطفال", count: "5 أطباء", wait: "5 دقائق", floor: "الطابق 1", color: "bg-sky-50 text-sky-600 border-sky-200" },
+        { name: "جراحة العظام والمفاصل", desc: "علاج الكسور، خشونة الركبة والعمود الفقري، وإصابات الملاعب", count: "4 استشاريين", wait: "10 دقائق", floor: "الطابق 2", color: "bg-amber-50 text-amber-600 border-amber-200" },
+        { name: "الباطنية والجهاز الهضمي", desc: "تشخيص وعلاج أمراض المعدة والقولون والكبد والسكري والغدد الصماء", count: "6 أطباء", wait: "6 دقائق", floor: "الطابق 1", color: "bg-teal-50 text-teal-600 border-teal-200" },
+        { name: "الجلدية والتجميل والليزر", desc: "علاج الأمراض الجلدية المزمنة، العناية بالبشرة، والليزر العلاجي", count: "3 أخصائيين", wait: "12 دقيقة", floor: "الطابق 3", color: "bg-purple-50 text-purple-600 border-purple-200" },
+        { name: "طب وجراحة العيون", desc: "فحص النظر وقاع العين، علاج الشبكية، والمياه البيضاء والزرقاء", count: "3 استشاريين", wait: "7 دقائق", floor: "الطابق 3", color: "bg-indigo-50 text-indigo-600 border-indigo-200" },
+        { name: "المختبر والتحاليل الطبية", desc: "فحوصات الدم الشاملة، الهرمونات، الفيتامينات، والمؤشرات الحيوية", count: "24/7", wait: "فوري", floor: "الطابق الأرضي", color: "bg-emerald-50 text-emerald-600 border-emerald-200" },
+        { name: "مركز الأشعة التشخيصية", desc: "الأشعة السينية الرقمية، المقطعية، والموجات فوق الصوتية (السونار)", count: "24/7", wait: "فوري", floor: "الطابق الأرضي", color: "bg-blue-50 text-blue-600 border-blue-200" }
       ],
       doctors: [
         {
@@ -1287,7 +1360,7 @@
 
     function loadState() {
       try {
-        const saved = localStorage.getItem("reaya_medical_portal_v4");
+        const saved = localStorage.getItem("reaya_medical_portal_v5");
         if (saved) {
           const parsed = JSON.parse(saved);
           if (!parsed.currentRole) parsed.currentRole = "patient";
@@ -1299,8 +1372,15 @@
 
     function saveState() {
       try {
-        localStorage.setItem("reaya_medical_portal_v4", JSON.stringify(state));
+        localStorage.setItem("reaya_medical_portal_v5", JSON.stringify(state));
       } catch (e) {}
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle("dark-theme");
+      const btn = document.getElementById("themeToggleBtn");
+      btn.textContent = isDark ? "الوضع النهاري" : "الوضع الليلي";
+      showToast(isDark ? "تم تفعيل الوضع الليلي المريح للعين." : "تم تفعيل الوضع النهاري.");
     }
 
     function showToast(message) {
@@ -1466,6 +1546,8 @@
       const grid = document.getElementById("departmentsGrid");
       grid.innerHTML = state.departments.map(function (dept, idx) {
         const iconSvg = deptIcons[idx % deptIcons.length];
+        const waitLabel = dept.wait || "8 دقائق";
+        const floorLabel = dept.floor || "الطابق 1";
         return (
           '<div class="bg-white rounded-2xl p-5 border border-slate-200/90 card-elevated flex flex-col justify-between">' +
             '<div>' +
@@ -1474,7 +1556,11 @@
                 '<span class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">' + dept.count + '</span>' +
               '</div>' +
               '<h4 class="font-bold text-slate-900 text-base mb-1.5">' + dept.name + '</h4>' +
-              '<p class="text-xs text-slate-500 leading-relaxed mb-5">' + dept.desc + '</p>' +
+              '<p class="text-xs text-slate-500 leading-relaxed mb-3">' + dept.desc + '</p>' +
+              '<div class="flex justify-between items-center text-[11px] bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 mb-4">' +
+                '<span class="text-slate-500">' + floorLabel + '</span>' +
+                '<span class="text-teal-700 font-bold">الانتظار: ' + waitLabel + '</span>' +
+              '</div>' +
             '</div>' +
             '<button type="button" onclick="filterDoctorsByDepartment(\'' + dept.name + '\')" class="w-full bg-slate-50 hover:bg-teal-600 hover:text-white text-teal-700 font-bold text-xs py-2.5 rounded-xl border border-slate-200 transition">' +
               'استعراض الأطباء وحجز موعد' +
