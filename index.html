@@ -6,40 +6,54 @@
   <title>مجمع رعاية الطبي التخصصي | البوابة الإلكترونية الرسمية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    @layer base {
-      body {
-        font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-        background-color: #f8fafc;
-        color: #0f172a;
-        scroll-behavior: smooth;
-      }
+    :root {
+      --navy: #0a2540;
+      --teal: #0d9488;
+      --sky: #0284c7;
+    }
+    body, button, input, select, textarea {
+      font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif !important;
+      background-color: #f4f7fb;
+      color: #0f172a;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif !important;
+      letter-spacing: -0.01em;
     }
     .hero-surface {
       background:
-        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.28) 0%, transparent 40%),
-        radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.18) 0%, transparent 40%),
-        linear-gradient(135deg, #071120 0%, #172554 50%, #0369a1 100%);
+        radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.26) 0%, transparent 42%),
+        radial-gradient(circle at 12% 82%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+        linear-gradient(135deg, #061527 0%, #0c2d48 52%, #0f4c75 100%);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
     .card-elevated {
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
     }
     .card-elevated:hover {
       transform: translateY(-4px);
-      box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.13);
+      box-shadow: 0 20px 38px -12px rgba(10, 37, 64, 0.14);
+      border-color: #bae6fd;
     }
     .nav-active {
-      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
       color: #ffffff !important;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.28);
     }
     .time-slot.selected {
-      background-color: #0284c7;
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
       color: #ffffff;
-      border-color: #0284c7;
-      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+      border-color: #0d9488;
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.25);
     }
     .ltr {
       direction: ltr;
@@ -64,31 +78,31 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+<body class="min-h-screen flex flex-col text-slate-900">
 
   <!-- Top Utility Bar -->
-  <div class="bg-slate-950 text-slate-300 text-xs py-2.5 px-4 border-b border-slate-800">
+  <div class="bg-[#061527] text-slate-200 text-xs py-2.5 px-4 border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
       <div class="flex flex-wrap items-center gap-4">
-        <span class="inline-flex items-center gap-2 font-bold text-emerald-400">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          قسم الطوارئ والاستقبال يعمل 24 ساعة
+        <span class="inline-flex items-center gap-2 font-semibold text-teal-400">
+          <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
+          قسم الطوارئ والاستقبال يعمل على مدار الساعة 24/7
         </span>
         <span class="hidden md:inline text-slate-700">|</span>
-        <span class="hidden sm:inline">الحجز والاستعلام: <strong class="ltr text-sky-400 font-bold">779020100</strong></span>
+        <span class="hidden sm:inline">الخط الساخن الموحد: <strong class="ltr text-sky-400 font-bold">779020100</strong></span>
         <span class="hidden lg:inline text-slate-700">|</span>
-        <span class="hidden lg:inline">العيادات التخصصية: السبت - الخميس (8:00 ص - 10:00 م)</span>
+        <span class="hidden lg:inline text-slate-300">مواعيد العيادات: السبت - الخميس (8:00 ص - 10:00 م)</span>
       </div>
 
       <!-- User Session, Emergency & Role Status -->
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="openEmergencyModal()" class="bg-rose-600 hover:bg-rose-500 text-white px-3 py-1 rounded-lg font-extrabold transition shadow-xs flex items-center gap-1">
+        <button type="button" onclick="openEmergencyModal()" class="bg-rose-600 hover:bg-rose-500 text-white px-3 py-1 rounded-lg font-bold transition shadow-xs flex items-center gap-1.5">
           <span>!</span> طلب إسعاف وطوارئ
         </button>
-        <span id="roleBadgeTop" class="bg-slate-800 text-sky-300 border border-slate-700 px-2.5 py-0.5 rounded-full font-bold text-[11px]">
+        <span id="roleBadgeTop" class="bg-slate-800/90 text-teal-300 border border-slate-700 px-3 py-0.5 rounded-full font-semibold text-[11px]">
           حساب مراجع (مريض)
         </span>
-        <button type="button" onclick="openAuthModal()" class="bg-sky-600 hover:bg-sky-500 text-white px-3.5 py-1 rounded-lg font-bold transition shadow-xs">
+        <button type="button" onclick="openAuthModal()" class="bg-sky-600 hover:bg-sky-500 text-white px-3.5 py-1 rounded-lg font-semibold transition shadow-xs">
           <span id="topAuthLabel">تبديل الحساب / دخول الكادر</span>
         </button>
       </div>
@@ -96,47 +110,47 @@
   </div>
 
   <!-- Main Sticky Header -->
-  <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200/80 shadow-xs">
+  <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200/90 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap justify-between items-center gap-4">
-      <!-- Brand -->
+      <!-- Brand Logo -->
       <div class="flex items-center gap-3.5 cursor-pointer" onclick="switchView('home')">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-950 via-blue-800 to-sky-500 flex items-center justify-center text-white shadow-md">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#0a2540] via-sky-700 to-teal-500 flex items-center justify-center text-white shadow-md">
           <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
           </svg>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-lg sm:text-xl font-black text-slate-900">مجمع رعاية الطبي التخصصي</h1>
-            <span class="hidden sm:inline-block bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-bold px-2 py-0.5 rounded-md">معتمد</span>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900">مجمع رعاية الطبي التخصصي</h1>
+            <span class="hidden sm:inline-block bg-teal-50 text-teal-700 border border-teal-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">معتمد</span>
           </div>
-          <p class="text-xs text-slate-500 font-semibold">المنظومة الرقمية للعيادات التخصصية والمختبر والملف الصحي</p>
+          <p class="text-xs text-slate-500 font-medium mt-0.5">البوابة الرقمية للعيادات التخصصية والمختبر والملف الصحي الإلكتروني</p>
         </div>
       </div>
 
       <!-- Navigation Links (Role-Aware) -->
       <nav class="flex flex-wrap items-center gap-1.5" id="mainNav">
-        <button type="button" data-view="home" onclick="switchView('home')" class="nav-link nav-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" data-view="home" onclick="switchView('home')" class="nav-link nav-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           الرئيسية
         </button>
-        <button type="button" data-view="doctors" onclick="switchView('doctors')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" data-view="doctors" onclick="switchView('doctors')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           الأطباء والاستشاريون
         </button>
-        <button type="button" data-view="booking" onclick="switchView('booking')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5">
+        <button type="button" data-view="booking" onclick="switchView('booking')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5">
           حجز موعد
-          <span id="navAppointmentsBadge" class="bg-sky-100 text-sky-800 text-xs px-2 py-0.5 rounded-full font-black">3</span>
+          <span id="navAppointmentsBadge" class="bg-teal-100 text-teal-800 text-xs px-2 py-0.5 rounded-full font-bold">3</span>
         </button>
-        <button type="button" data-view="packages" onclick="switchView('packages')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" data-view="packages" onclick="switchView('packages')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           الفحوصات والباقات
         </button>
-        <button type="button" data-view="tools" onclick="switchView('tools')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" data-view="tools" onclick="switchView('tools')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           فحص الأعراض والحاسبة الصحية
         </button>
-        <button type="button" data-view="portal" onclick="switchView('portal')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" data-view="portal" onclick="switchView('portal')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           ملفي الصحي والنتائج
         </button>
         <!-- Strictly hidden from patients! Only visible when logged in as Doctor or Admin -->
-        <button type="button" id="navStaffTab" data-view="admin" onclick="switchView('admin')" class="nav-link hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-amber-900 bg-amber-100/80 hover:bg-amber-200 border border-amber-300 transition">
+        <button type="button" id="navStaffTab" data-view="admin" onclick="switchView('admin')" class="nav-link hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-amber-900 bg-amber-100/90 hover:bg-amber-200 border border-amber-300 transition">
           لوحة الإدارة والكادر الطبي
         </button>
       </nav>
@@ -152,61 +166,61 @@
       <div class="hero-surface text-white py-12 sm:py-16 px-4 relative overflow-hidden">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xs border border-white/20 text-sky-200 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full">
-              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            <div class="inline-flex items-center gap-2.5 glass-pill text-teal-200 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-teal-400"></span>
               رعاية طبية بمعايير عالمية وكادر استشاري متكامل
             </div>
-            <h2 class="text-3xl sm:text-5xl font-black leading-tight">
-              صحتك أولويتنا.. <span class="text-sky-300">احجز موعدك الطبي واستعرض نتائج فحوصاتك بكل سهولة</span>
+            <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-bold leading-[1.4]">
+              صحتك أولويتنا.. <span class="text-teal-300">احجز موعدك الطبي واستعرض نتائج فحوصاتك بكل سهولة</span>
             </h2>
-            <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl font-medium">
+            <p class="text-slate-200/95 text-sm sm:text-base leading-relaxed max-w-2xl">
               يقدم مجمع رعاية الطبي التخصصي خدمات تشخيصية وعلاجية متكاملة في أكثر من 25 عيادة تخصصية، مع مختبر تحاليل متطور ومركز أشعة رقمي وصيدلية ذكية ترتبط مباشرة بملفك الصحي الإلكتروني.
             </p>
             <div class="flex flex-wrap gap-3 pt-2">
-              <button type="button" onclick="switchView('booking')" class="bg-sky-500 hover:bg-sky-400 text-white font-black px-6 py-3.5 rounded-xl shadow-lg transition">
+              <button type="button" onclick="switchView('booking')" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition">
                 احجز موعداً الآن
               </button>
-              <button type="button" onclick="switchView('doctors')" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3.5 rounded-xl transition">
+              <button type="button" onclick="switchView('doctors')" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-5 py-3.5 rounded-xl transition">
                 تصفح الأطباء والاستشاريين
               </button>
-              <button type="button" onclick="switchView('portal')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3.5 rounded-xl shadow-md transition">
+              <button type="button" onclick="switchView('portal')" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-5 py-3.5 rounded-xl shadow-md transition">
                 ملفي الصحي ونتائج المختبر
               </button>
-              <button type="button" onclick="switchView('tools')" class="bg-white/10 hover:bg-white/20 border border-sky-300/40 text-sky-200 font-bold px-4 py-3.5 rounded-xl transition text-sm">
+              <button type="button" onclick="switchView('tools')" class="bg-white/10 hover:bg-white/20 border border-teal-300/40 text-teal-200 font-semibold px-4 py-3.5 rounded-xl transition text-sm">
                 موجه العيادات الذكي
               </button>
             </div>
 
             <!-- Trust highlights -->
-            <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/15 text-xs sm:text-sm">
+            <div class="pt-5 grid grid-cols-3 gap-4 border-t border-white/15 text-xs sm:text-sm">
               <div>
-                <div class="font-black text-sky-300 text-base sm:text-lg">حجز فوري مؤكد</div>
-                <div class="text-slate-300 text-xs">تذكرة إلكترونية برقم مرجعي</div>
+                <div class="font-bold text-teal-300 text-base">حجز فوري مؤكد</div>
+                <div class="text-slate-300 text-xs mt-0.5">تذكرة إلكترونية برقم مرجعي</div>
               </div>
               <div>
-                <div class="font-black text-emerald-300 text-base sm:text-lg">نتائج مختبر رقمية</div>
-                <div class="text-slate-300 text-xs">تظهر في ملفك فور اعتمادها</div>
+                <div class="font-bold text-sky-300 text-base">نتائج مختبر رقمية</div>
+                <div class="text-slate-300 text-xs mt-0.5">تظهر في ملفك فور اعتمادها</div>
               </div>
               <div>
-                <div class="font-black text-amber-300 text-base sm:text-lg">نخبة الاستشاريين</div>
-                <div class="text-slate-300 text-xs">خبرة طبية تتجاوز 15 عاماً</div>
+                <div class="font-bold text-amber-300 text-base">نخبة الاستشاريين</div>
+                <div class="text-slate-300 text-xs mt-0.5">خبرة طبية تتجاوز 15 عاماً</div>
               </div>
             </div>
           </div>
 
           <!-- Quick Appointment Card -->
-          <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-100">
+          <div class="lg:col-span-5 bg-white text-slate-900 rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-100">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
               <div>
-                <h3 class="text-lg font-black text-slate-900">نافذة الحجز السريع</h3>
-                <p class="text-xs text-slate-500 font-semibold">اختر العيادة والطبيب لبدء إجراءات الموعد</p>
+                <h3 class="text-lg font-bold text-slate-900">نافذة الحجز السريع</h3>
+                <p class="text-xs text-slate-500 mt-0.5">اختر العيادة والطبيب لبدء إجراءات الموعد</p>
               </div>
-              <span class="bg-emerald-50 text-emerald-700 text-xs font-extrabold px-2.5 py-1 rounded-lg border border-emerald-200">متاح اليوم</span>
+              <span class="bg-teal-50 text-teal-700 text-xs font-bold px-3 py-1 rounded-full border border-teal-200">متاح اليوم</span>
             </div>
             <div class="space-y-3.5">
               <div>
-                <label for="quickDept" class="block text-xs font-bold text-slate-700 mb-1">القسم أو العيادة التخصصية</label>
-                <select id="quickDept" onchange="populateQuickDoctors()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold bg-slate-50 focus:bg-white focus:outline-none focus:border-sky-600">
+                <label for="quickDept" class="block text-xs font-semibold text-slate-700 mb-1">القسم أو العيادة التخصصية</label>
+                <select id="quickDept" onchange="populateQuickDoctors()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600">
                   <option value="all">جميع العيادات التخصصية</option>
                   <option value="القلب والأوعية الدموية">القلب والأوعية الدموية</option>
                   <option value="طب الأطفال وحديثي الولادة">طب الأطفال وحديثي الولادة</option>
@@ -217,14 +231,14 @@
                 </select>
               </div>
               <div>
-                <label for="quickDoc" class="block text-xs font-bold text-slate-700 mb-1">الطبيب الاستشاري</label>
-                <select id="quickDoc" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold bg-slate-50 focus:bg-white focus:outline-none focus:border-sky-600"></select>
+                <label for="quickDoc" class="block text-xs font-semibold text-slate-700 mb-1">الطبيب الاستشاري</label>
+                <select id="quickDoc" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600"></select>
               </div>
               <div>
-                <label for="quickDate" class="block text-xs font-bold text-slate-700 mb-1">تاريخ الموعد</label>
-                <input type="date" id="quickDate" value="2026-12-10" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold bg-slate-50 focus:bg-white focus:outline-none focus:border-sky-600">
+                <label for="quickDate" class="block text-xs font-semibold text-slate-700 mb-1">تاريخ الموعد</label>
+                <input type="date" id="quickDate" value="2026-12-10" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600">
               </div>
-              <button type="button" onclick="proceedQuickBooking()" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-black py-3.5 rounded-xl shadow-md transition">
+              <button type="button" onclick="proceedQuickBooking()" class="w-full bg-[#0a2540] hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl shadow-md transition">
                 متابعة وإصدار تذكرة الموعد
               </button>
             </div>
@@ -236,37 +250,44 @@
       <div class="max-w-7xl mx-auto px-4 -mt-7 relative z-10 space-y-4">
         <div class="bg-white rounded-2xl shadow-lg border border-slate-200/90 p-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div class="border-l border-slate-100 last:border-none">
-            <div class="text-2xl sm:text-3xl font-black text-blue-950">+25</div>
-            <div class="text-xs sm:text-sm text-slate-600 font-bold mt-1">عيادة وقسم تخصصي</div>
+            <div class="text-2xl sm:text-3xl font-bold text-[#0a2540] font-display">+25</div>
+            <div class="text-xs sm:text-sm text-slate-600 font-semibold mt-1">عيادة وقسم تخصصي</div>
           </div>
           <div class="border-l border-slate-100 last:border-none">
-            <div class="text-2xl sm:text-3xl font-black text-sky-600">+40</div>
-            <div class="text-xs sm:text-sm text-slate-600 font-bold mt-1">طبيب واستشاري معتمد</div>
+            <div class="text-2xl sm:text-3xl font-bold text-sky-600 font-display">+40</div>
+            <div class="text-xs sm:text-sm text-slate-600 font-semibold mt-1">طبيب واستشاري معتمد</div>
           </div>
           <div class="border-l border-slate-100 last:border-none">
-            <div class="text-2xl sm:text-3xl font-black text-emerald-600">+18,500</div>
-            <div class="text-xs sm:text-sm text-slate-600 font-bold mt-1">مراجع يثقون بخدماتنا سنوياً</div>
+            <div class="text-2xl sm:text-3xl font-bold text-teal-600 font-display">+18,500</div>
+            <div class="text-xs sm:text-sm text-slate-600 font-semibold mt-1">مراجع يثقون بخدماتنا سنوياً</div>
           </div>
           <div>
-            <div class="text-2xl sm:text-3xl font-black text-amber-600">24/7</div>
-            <div class="text-xs sm:text-sm text-slate-600 font-bold mt-1">طوارئ ومختبر وأشعة</div>
+            <div class="text-2xl sm:text-3xl font-bold text-amber-600 font-display">24/7</div>
+            <div class="text-xs sm:text-sm text-slate-600 font-semibold mt-1">طوارئ ومختبر وأشعة</div>
           </div>
         </div>
 
         <!-- Live Appointment Ticket & Queue Tracker -->
-        <div class="bg-gradient-to-l from-sky-50 via-white to-blue-50 rounded-2xl p-5 border border-sky-200/80 shadow-xs flex flex-wrap justify-between items-center gap-4">
-          <div>
-            <span class="bg-sky-600 text-white text-[11px] font-black px-2.5 py-0.5 rounded-md">خدمة الاستعلام السريع</span>
-            <h3 class="text-base sm:text-lg font-black text-slate-900 mt-1">تتبع حالة تذكرة موعدك ورقم الدور في العيادة</h3>
-            <p class="text-xs text-slate-600 font-semibold">أدخل رقم التذكرة (مثل <span class="ltr font-bold text-sky-700">RY-8041</span>) أو رقم جوالك لعرض حالة موعدك فوراً</p>
+        <div class="bg-white rounded-2xl p-5 border border-teal-200/90 shadow-xs flex flex-wrap justify-between items-center gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-600 border border-teal-200 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="bg-teal-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md">خدمة الاستعلام الفوري</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 mt-1">تتبع حالة تذكرة موعدك ورقم الدور في العيادة</h3>
+              <p class="text-xs text-slate-600">أدخل رقم التذكرة (مثل <span class="ltr font-bold text-teal-700">RY-8041</span>) أو رقم جوالك لعرض حالة موعدك فوراً</p>
+            </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-            <input type="text" id="homeTicketLookupInput" value="RY-8041" placeholder="رقم التذكرة مثل RY-8041" class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white w-full sm:w-56 font-bold">
-            <button type="button" onclick="lookupTicketStatus()" class="bg-blue-950 hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-xl transition">
+            <input type="text" id="homeTicketLookupInput" value="RY-8041" placeholder="رقم التذكرة مثل RY-8041" class="border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white w-full sm:w-56 font-semibold">
+            <button type="button" onclick="lookupTicketStatus()" class="bg-[#0a2540] hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition">
               استعلام عن الموعد
             </button>
           </div>
-          <div id="homeTicketLookupResult" class="hidden w-full bg-white p-3.5 rounded-xl border border-emerald-200 text-xs sm:text-sm flex flex-wrap justify-between items-center gap-2"></div>
+          <div id="homeTicketLookupResult" class="hidden w-full bg-teal-50/60 p-3.5 rounded-xl border border-teal-200 text-xs sm:text-sm flex flex-wrap justify-between items-center gap-2"></div>
         </div>
       </div>
 
@@ -274,10 +295,10 @@
       <div class="max-w-7xl mx-auto px-4 py-12">
         <div class="flex flex-wrap justify-between items-end gap-4 mb-8">
           <div>
-            <span class="text-sky-600 font-black text-xs sm:text-sm uppercase tracking-wider">مراكز التميز الطبي</span>
-            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">الأقسام والعيادات التخصصية</h3>
+            <span class="text-teal-600 font-bold text-xs sm:text-sm">مراكز التميز الطبي</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">الأقسام والعيادات التخصصية</h3>
           </div>
-          <button type="button" onclick="switchView('doctors')" class="text-sm font-extrabold text-sky-700 hover:text-sky-900 bg-sky-50 px-4 py-2 rounded-xl border border-sky-200 transition">
+          <button type="button" onclick="switchView('doctors')" class="text-sm font-bold text-sky-700 hover:text-sky-900 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-2xs transition">
             استعراض كافة الأطباء &larr;
           </button>
         </div>
@@ -289,30 +310,30 @@
       <div class="bg-white border-y border-slate-200 py-14 px-4">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-7 space-y-4">
-            <span class="text-sky-600 font-black text-sm">معايير الجودة والرعاية</span>
-            <h3 class="text-2xl sm:text-3xl font-black text-slate-900">منظومة طبية متكاملة تضع راحة المريض وسلامته في المقام الأول</h3>
+            <span class="text-teal-600 font-bold text-sm">معايير الجودة والرعاية</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">منظومة طبية متكاملة تضع راحة المريض وسلامته في المقام الأول</h3>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
               نحرص في مجمع رعاية الطبي على توفير بيئة صحية متطورة تختصر وقت المراجع وتضمن دقة التشخيص، من خلال الربط الإلكتروني الكامل بين العيادات، المختبر، قسم الأشعة، والصيدلية.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <div class="w-9 h-9 rounded-xl bg-blue-950 text-white flex items-center justify-center font-black text-sm mb-2.5">01</div>
-                <h4 class="font-black text-slate-900 text-sm mb-1">ملف صحي إلكتروني خاص بكل مريض</h4>
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="w-10 h-10 rounded-xl bg-[#0a2540] text-white flex items-center justify-center font-bold text-sm mb-3">01</div>
+                <h4 class="font-bold text-slate-900 text-sm mb-1.5">ملف صحي إلكتروني خاص بكل مريض</h4>
                 <p class="text-xs text-slate-600 leading-relaxed">حفظ دائم لتاريخك المرضي، نتائج فحوصاتك، والوصفات الطبية بصلاحيات وصول محمية.</p>
               </div>
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center font-black text-sm mb-2.5">02</div>
-                <h4 class="font-black text-slate-900 text-sm mb-1">دقة وسرعة في الفحوصات المخبرية</h4>
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-sm mb-3">02</div>
+                <h4 class="font-bold text-slate-900 text-sm mb-1.5">دقة وسرعة في الفحوصات المخبرية</h4>
                 <p class="text-xs text-slate-600 leading-relaxed">أجهزة تحليل آلية حديثة تصدر تقارير مفصلة ومعتمدة من استشاريي المختبر.</p>
               </div>
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-sm mb-2.5">03</div>
-                <h4 class="font-black text-slate-900 text-sm mb-1">مواعيد منظمة دون انتظار طويل</h4>
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-sm mb-3">03</div>
+                <h4 class="font-bold text-slate-900 text-sm mb-1.5">مواعيد منظمة دون انتظار طويل</h4>
                 <p class="text-xs text-slate-600 leading-relaxed">اختيار دقيق للفترات الزمنية الصباحية والمسائية مع إصدار تذكرة دخول فورية.</p>
               </div>
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center font-black text-sm mb-2.5">04</div>
-                <h4 class="font-black text-slate-900 text-sm mb-1">باقات فحص وقائي شاملة</h4>
+              <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-sm mb-3">04</div>
+                <h4 class="font-bold text-slate-900 text-sm mb-1.5">باقات فحص وقائي شاملة</h4>
                 <p class="text-xs text-slate-600 leading-relaxed">برامج فحص دوري للقلب والغدد والفيتامينات وصحة الطفل بأسعار تنافسية.</p>
               </div>
             </div>
@@ -320,29 +341,29 @@
 
           <!-- FAQ Accordion -->
           <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-3">
-            <h4 class="text-lg font-black text-slate-900 mb-3">الأسئلة الشائعة للمراجعين</h4>
+            <h4 class="text-lg font-bold text-slate-900 mb-3">الأسئلة الشائعة للمراجعين</h4>
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-              <button type="button" onclick="toggleFaq(1)" class="w-full text-right px-4 py-3.5 font-extrabold text-xs sm:text-sm text-slate-800 flex justify-between items-center">
+              <button type="button" onclick="toggleFaq(1)" class="w-full text-right px-4 py-3.5 font-bold text-xs sm:text-sm text-slate-800 flex justify-between items-center">
                 <span>كيف أحصل على تذكرة الموعد بعد الحجز؟</span>
-                <span id="faqIcon1" class="text-sky-600 font-black text-base">−</span>
+                <span id="faqIcon1" class="text-teal-600 font-bold text-base">−</span>
               </button>
               <div id="faqBody1" class="px-4 pb-3.5 text-xs text-slate-600 leading-relaxed">
                 بمجرد إرسال استمارة الحجز، تظهر لك تذكرة رسمية برقم مرجعي مثل (RY-8041) يمكنك طباعتها أو حفظها على هاتفك لإبرازها لموظف الاستقبال.
               </div>
             </div>
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-              <button type="button" onclick="toggleFaq(2)" class="w-full text-right px-4 py-3.5 font-extrabold text-xs sm:text-sm text-slate-800 flex justify-between items-center">
+              <button type="button" onclick="toggleFaq(2)" class="w-full text-right px-4 py-3.5 font-bold text-xs sm:text-sm text-slate-800 flex justify-between items-center">
                 <span>من يملك صلاحية إضافة الأطباء أو اعتماد نتائج المختبر؟</span>
-                <span id="faqIcon2" class="text-sky-600 font-black text-base">+</span>
+                <span id="faqIcon2" class="text-teal-600 font-bold text-base">+</span>
               </button>
               <div id="faqBody2" class="hidden px-4 pb-3.5 text-xs text-slate-600 leading-relaxed">
                 يخضع النظام لصلاحيات صارمة؛ فالمريض يستعرض ملفه ويحجز مواعيده فقط، بينما يقتصر إصدار التقارير الطبية والوصفات على الأطباء، وتقتصر إضافة الأطباء وإدارة المجمع على حساب الإدارة المعتمد.
               </div>
             </div>
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-              <button type="button" onclick="toggleFaq(3)" class="w-full text-right px-4 py-3.5 font-extrabold text-xs sm:text-sm text-slate-800 flex justify-between items-center">
+              <button type="button" onclick="toggleFaq(3)" class="w-full text-right px-4 py-3.5 font-bold text-xs sm:text-sm text-slate-800 flex justify-between items-center">
                 <span>هل تتوفر فترات مسائية للعيادات التخصصية؟</span>
-                <span id="faqIcon3" class="text-sky-600 font-black text-base">+</span>
+                <span id="faqIcon3" class="text-teal-600 font-bold text-base">+</span>
               </button>
               <div id="faqBody3" class="hidden px-4 pb-3.5 text-xs text-slate-600 leading-relaxed">
                 نعم، تعمل العيادات التخصصية على فترتين: صباحية من 8:00 صباحاً حتى 1:30 ظهراً، ومسائية من 4:00 عصراً حتى 9:30 مساءً، بينما يعمل قسم الطوارئ والمختبر 24 ساعة.
@@ -359,18 +380,18 @@
         <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs mb-6">
           <div class="flex flex-wrap justify-between items-center gap-4 mb-5">
             <div>
-              <h2 class="text-2xl font-black text-slate-900">دليل الأطباء والاستشاريين</h2>
-              <p class="text-xs sm:text-sm text-slate-500 font-semibold">اختر الطبيب المناسب واستعرض سيرته الطبية ومواعيد تواجده في المجمع</p>
+              <h2 class="text-2xl font-bold text-slate-900">دليل الأطباء والاستشاريين</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">اختر الطبيب المناسب واستعرض سيرته الطبية ومواعيد تواجده في المجمع</p>
             </div>
-            <span class="bg-sky-50 text-sky-800 text-xs font-extrabold px-3.5 py-1.5 rounded-xl border border-sky-200" id="doctorsCountLabel">8 أطباء متاحين</span>
+            <span class="bg-teal-50 text-teal-800 text-xs font-bold px-3.5 py-1.5 rounded-xl border border-teal-200" id="doctorsCountLabel">8 أطباء متاحين</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             <div>
-              <input type="text" id="docSearchInput" oninput="renderDoctorsDirectory()" placeholder="ابحث باسم الطبيب أو التخصص..." class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:border-sky-600">
+              <input type="text" id="docSearchInput" oninput="renderDoctorsDirectory()" placeholder="ابحث باسم الطبيب أو التخصص..." class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600">
             </div>
             <div>
-              <select id="docSpecialtySelect" onchange="renderDoctorsDirectory()" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:border-sky-600">
+              <select id="docSpecialtySelect" onchange="renderDoctorsDirectory()" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600">
                 <option value="all">جميع التخصصات الطبية</option>
                 <option value="القلب والأوعية الدموية">القلب والأوعية الدموية</option>
                 <option value="طب الأطفال وحديثي الولادة">طب الأطفال وحديثي الولادة</option>
@@ -381,7 +402,7 @@
               </select>
             </div>
             <div>
-              <select id="docShiftSelect" onchange="renderDoctorsDirectory()" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:border-sky-600">
+              <select id="docShiftSelect" onchange="renderDoctorsDirectory()" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600">
                 <option value="all">جميع الفترات (صباحي ومسائي)</option>
                 <option value="صباحاً">الفترة الصباحية</option>
                 <option value="مساءً">الفترة المسائية</option>
@@ -401,39 +422,39 @@
         <!-- Booking Form -->
         <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs h-fit">
           <div class="border-b border-slate-100 pb-3 mb-4">
-            <h2 class="text-xl font-black text-slate-900">استمارة حجز موعد طبي</h2>
-            <p class="text-xs text-slate-500 font-semibold mt-0.5">أدخل بيانات المراجع لإصدار تذكرة الحجز المؤكدة</p>
+            <h2 class="text-xl font-bold text-slate-900">استمارة حجز موعد طبي</h2>
+            <p class="text-xs text-slate-500 mt-0.5">أدخل بيانات المراجع لإصدار تذكرة الحجز المؤكدة</p>
           </div>
 
           <form id="mainBookingForm" onsubmit="submitAppointment(event)" class="space-y-4">
             <div>
-              <label for="bkPatientName" class="block text-xs font-bold text-slate-700 mb-1">اسم المراجع الكامل *</label>
+              <label for="bkPatientName" class="block text-xs font-semibold text-slate-700 mb-1">اسم المراجع الكامل *</label>
               <input type="text" id="bkPatientName" required placeholder="أدخل الاسم الثلاثي أو الرباعي" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white">
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="bkPatientPhone" class="block text-xs font-bold text-slate-700 mb-1">رقم الجوال *</label>
+                <label for="bkPatientPhone" class="block text-xs font-semibold text-slate-700 mb-1">رقم الجوال *</label>
                 <input type="tel" id="bkPatientPhone" required placeholder="77xxxxxxx" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white">
               </div>
               <div>
-                <label for="bkPatientAge" class="block text-xs font-bold text-slate-700 mb-1">العمر</label>
+                <label for="bkPatientAge" class="block text-xs font-semibold text-slate-700 mb-1">العمر</label>
                 <input type="text" id="bkPatientAge" placeholder="مثال: 26 سنة" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white">
               </div>
             </div>
 
             <div>
-              <label for="bkDoctorSelect" class="block text-xs font-bold text-slate-700 mb-1">الطبيب والعيادة *</label>
+              <label for="bkDoctorSelect" class="block text-xs font-semibold text-slate-700 mb-1">الطبيب والعيادة *</label>
               <select id="bkDoctorSelect" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white"></select>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="bkDate" class="block text-xs font-bold text-slate-700 mb-1">تاريخ الموعد *</label>
+                <label for="bkDate" class="block text-xs font-semibold text-slate-700 mb-1">تاريخ الموعد *</label>
                 <input type="date" id="bkDate" value="2026-12-10" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white">
               </div>
               <div>
-                <label for="bkVisitType" class="block text-xs font-bold text-slate-700 mb-1">نوع الموعد</label>
+                <label for="bkVisitType" class="block text-xs font-semibold text-slate-700 mb-1">نوع الموعد</label>
                 <select id="bkVisitType" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white">
                   <option value="حضور للعيادة">حضور للعيادة</option>
                   <option value="استشارة عن بُعد">استشارة عن بُعد</option>
@@ -442,7 +463,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">اختر الفترة الزمنية *</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">اختر الفترة الزمنية *</label>
               <div class="grid grid-cols-3 gap-2" id="timeSlotsGrid">
                 <button type="button" onclick="selectTimeSlot('09:00 صباحاً', this)" class="time-slot selected border border-slate-300 rounded-xl py-2 text-xs font-bold">09:00 صباحاً</button>
                 <button type="button" onclick="selectTimeSlot('10:30 صباحاً', this)" class="time-slot border border-slate-300 rounded-xl py-2 text-xs font-bold">10:30 صباحاً</button>
@@ -455,7 +476,7 @@
             </div>
 
             <div>
-              <label for="bkPaymentMethod" class="block text-xs font-bold text-slate-700 mb-1">آلية سداد رسوم الكشفية</label>
+              <label for="bkPaymentMethod" class="block text-xs font-semibold text-slate-700 mb-1">آلية سداد رسوم الكشفية</label>
               <select id="bkPaymentMethod" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 focus:bg-white">
                 <option value="نقداً في الاستقبال">نقداً عند الحضور للاستقبال</option>
                 <option value="كريمي إكسبرس / ام فلوس">كريمي إكسبرس / ام فلوس</option>
@@ -464,11 +485,11 @@
             </div>
 
             <div>
-              <label for="bkNotes" class="block text-xs font-bold text-slate-700 mb-1">ملاحظات أو أعراض أولية (اختياري)</label>
+              <label for="bkNotes" class="block text-xs font-semibold text-slate-700 mb-1">ملاحظات أو أعراض أولية (اختياري)</label>
               <textarea id="bkNotes" rows="2" placeholder="اكتب أي ملاحظة تود إبلاغ الطبيب بها..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-slate-50 focus:bg-white"></textarea>
             </div>
 
-            <button type="submit" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-black py-3.5 rounded-xl shadow-md transition">
+            <button type="submit" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-bold py-3.5 rounded-xl shadow-md transition">
               تأكيد الموعد وإصدار التذكرة
             </button>
           </form>
@@ -479,8 +500,8 @@
           <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
             <div class="flex flex-wrap justify-between items-center gap-3 mb-5 pb-3 border-b border-slate-100">
               <div>
-                <h3 class="text-lg font-black text-slate-900">مواعيدي المحجوزة</h3>
-                <p class="text-xs text-slate-500 font-semibold">استعرض تذاكر مواعيدك أو قم بطباعتها أو إلغاء الموعد عند الحاجة</p>
+                <h3 class="text-lg font-bold text-slate-900">مواعيدي المحجوزة</h3>
+                <p class="text-xs text-slate-500">استعرض تذاكر مواعيدك أو قم بطباعتها أو إلغاء الموعد عند الحاجة</p>
               </div>
               <input type="text" id="searchBookingInput" oninput="renderBookingsList()" placeholder="ابحث برقم التذكرة أو الاسم..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-xs bg-slate-50 focus:bg-white w-60">
             </div>
@@ -496,9 +517,9 @@
     <section id="view-packages" class="view-section hidden py-8 px-4">
       <div class="max-w-7xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="text-sky-600 font-black text-sm">الفحص الوقائي والمختبر التخصصي</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">باقات الفحص الطبي الشامل</h2>
-          <p class="text-sm text-slate-600 mt-2 font-medium">باقات متكاملة للكشف المبكر والاطمئنان على صحتك وصحة عائلتك تشمل الفحوصات المخبرية وقراءة النتائج مع الأخصائي</p>
+          <span class="text-teal-600 font-bold text-sm">الفحص الوقائي والمختبر التخصصي</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">باقات الفحص الطبي الشامل</h2>
+          <p class="text-sm text-slate-600 mt-2">باقات متكاملة للكشف المبكر والاطمئنان على صحتك وصحة عائلتك تشمل الفحوصات المخبرية وقراءة النتائج مع الأخصائي</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="packagesGrid"></div>
@@ -512,48 +533,48 @@
         <!-- Smart Symptom to Clinic Recommender -->
         <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
           <div class="border-b border-slate-100 pb-3">
-            <span class="text-sky-600 font-black text-xs">التوجيه الطبي الذكي</span>
-            <h2 class="text-xl font-black text-slate-900 mt-0.5">موجه العيادات وفحص الأعراض الأولي</h2>
-            <p class="text-xs text-slate-500 font-semibold">حدد العرض الرئيسي الذي تشعر به ليرشدك النظام إلى العيادة التخصصية والطبيب المناسب</p>
+            <span class="text-teal-600 font-bold text-xs">التوجيه الطبي الذكي</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">موجه العيادات وفحص الأعراض الأولي</h2>
+            <p class="text-xs text-slate-500">حدد العرض الرئيسي الذي تشعر به ليرشدك النظام إلى العيادة التخصصية والطبيب المناسب</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="symptomButtonsGrid">
-            <button type="button" onclick="recommendClinicBySymptom('chest')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
-              <div class="font-extrabold text-sm text-slate-900">ألم في الصدر أو خفقان</div>
+            <button type="button" onclick="recommendClinicBySymptom('chest')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+              <div class="font-bold text-sm text-slate-900">ألم في الصدر أو خفقان</div>
               <div class="text-xs text-slate-500 mt-0.5">ضيق تنفس أو ارتفاع ضغط الدم</div>
             </button>
-            <button type="button" onclick="recommendClinicBySymptom('stomach')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
-              <div class="font-extrabold text-sm text-slate-900">آلام المعدة أو القولون</div>
+            <button type="button" onclick="recommendClinicBySymptom('stomach')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+              <div class="font-bold text-sm text-slate-900">آلام المعدة أو القولون</div>
               <div class="text-xs text-slate-500 mt-0.5">حموضة أو اضطراب السكر والغدد</div>
             </button>
-            <button type="button" onclick="recommendClinicBySymptom('bones')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
-              <div class="font-extrabold text-sm text-slate-900">آلام المفاصل أو العمود الفقري</div>
+            <button type="button" onclick="recommendClinicBySymptom('bones')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+              <div class="font-bold text-sm text-slate-900">آلام المفاصل أو العمود الفقري</div>
               <div class="text-xs text-slate-500 mt-0.5">خشونة الركبة أو إصابات الحركة</div>
             </button>
-            <button type="button" onclick="recommendClinicBySymptom('child')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
-              <div class="font-extrabold text-sm text-slate-900">حمى أو سعال لدى طفل</div>
+            <button type="button" onclick="recommendClinicBySymptom('child')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+              <div class="font-bold text-sm text-slate-900">حمى أو سعال لدى طفل</div>
               <div class="text-xs text-slate-500 mt-0.5">متابعة النمو أو تطعيمات الأطفال</div>
             </button>
-            <button type="button" onclick="recommendClinicBySymptom('eyes')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
-              <div class="font-extrabold text-sm text-slate-900">ضعف الرؤية أو حساسية العين</div>
+            <button type="button" onclick="recommendClinicBySymptom('eyes')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+              <div class="font-bold text-sm text-slate-900">ضعف الرؤية أو حساسية العين</div>
               <div class="text-xs text-slate-500 mt-0.5">فحص النظر والشبكية وقاع العين</div>
             </button>
-            <button type="button" onclick="recommendClinicBySymptom('skin')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
-              <div class="font-extrabold text-sm text-slate-900">حساسية جلدية أو عناية بالبشرة</div>
+            <button type="button" onclick="recommendClinicBySymptom('skin')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+              <div class="font-bold text-sm text-slate-900">حساسية جلدية أو عناية بالبشرة</div>
               <div class="text-xs text-slate-500 mt-0.5">أكزيما، تصبغات، أو جلسات ليزر</div>
             </button>
           </div>
 
-          <div id="symptomRecommendationBox" class="p-5 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-3">
+          <div id="symptomRecommendationBox" class="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-3">
             <div class="flex justify-between items-center">
-              <span class="text-xs font-black text-sky-800 bg-sky-100 px-3 py-1 rounded-full">العيادة الموصى بها</span>
-              <span id="recUrgencyBadge" class="text-xs font-bold text-emerald-700">توجيه فوري</span>
+              <span class="text-xs font-bold text-teal-800 bg-teal-100 px-3 py-1 rounded-full">العيادة الموصى بها</span>
+              <span id="recUrgencyBadge" class="text-xs font-bold text-teal-700">توجيه فوري</span>
             </div>
-            <h3 id="recClinicName" class="text-lg font-black text-blue-950">عيادة الباطنية والجهاز الهضمي</h3>
-            <p id="recAdviceText" class="text-xs text-slate-700 leading-relaxed font-semibold">
+            <h3 id="recClinicName" class="text-lg font-bold text-[#0a2540]">عيادة الباطنية والجهاز الهضمي</h3>
+            <p id="recAdviceText" class="text-xs text-slate-700 leading-relaxed">
               اختر أحد الأعراض أعلاه ليقوم النظام بتحديد العيادة التخصصية والطبيب المناوب والفحوصات الأولية المقترحة.
             </p>
-            <button type="button" id="recBookBtn" onclick="filterDoctorsByDepartment('الباطنية والجهاز الهضمي')" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-bold py-2.5 rounded-xl text-xs transition">
+            <button type="button" id="recBookBtn" onclick="filterDoctorsByDepartment('الباطنية والجهاز الهضمي')" class="w-full bg-[#0a2540] hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition">
               عرض أطباء العيادة وحجز موعد
             </button>
           </div>
@@ -562,40 +583,40 @@
         <!-- BMI & Vital Signs Health Calculator -->
         <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
           <div class="border-b border-slate-100 pb-3">
-            <span class="text-emerald-600 font-black text-xs">الفحص الذاتي للمؤشرات الحيوية</span>
-            <h2 class="text-xl font-black text-slate-900 mt-0.5">حاسبة مؤشر كتلة الجسم (BMI) والمؤشرات الصحية</h2>
-            <p class="text-xs text-slate-500 font-semibold">أدخل الطول والوزن وقراءة السكر الصائم للحصول على تقييم صحي فوري</p>
+            <span class="text-sky-600 font-bold text-xs">الفحص الذاتي للمؤشرات الحيوية</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">حاسبة مؤشر كتلة الجسم (BMI) والمؤشرات الصحية</h2>
+            <p class="text-xs text-slate-500">أدخل الطول والوزن وقراءة السكر الصائم للحصول على تقييم صحي فوري</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label for="calcWeight" class="block text-xs font-bold text-slate-700 mb-1">الوزن (كجم)</label>
+              <label for="calcWeight" class="block text-xs font-semibold text-slate-700 mb-1">الوزن (كجم)</label>
               <input type="text" id="calcWeight" value="72" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
             </div>
             <div>
-              <label for="calcHeight" class="block text-xs font-bold text-slate-700 mb-1">الطول (سم)</label>
+              <label for="calcHeight" class="block text-xs font-semibold text-slate-700 mb-1">الطول (سم)</label>
               <input type="text" id="calcHeight" value="174" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
             </div>
             <div>
-              <label for="calcGlucose" class="block text-xs font-bold text-slate-700 mb-1">السكر الصائم (mg/dL)</label>
+              <label for="calcGlucose" class="block text-xs font-semibold text-slate-700 mb-1">السكر الصائم (mg/dL)</label>
               <input type="text" id="calcGlucose" value="92" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="text-xs text-slate-500 font-bold">مؤشر كتلة الجسم (BMI)</div>
-              <div class="text-2xl font-black text-blue-950 mt-1 ltr" id="bmiValueOutput">23.8 kg/m²</div>
-              <div class="text-xs font-extrabold text-emerald-700 mt-1" id="bmiStatusOutput">وزن مثالي وصحي</div>
+              <div class="text-xs text-slate-500 font-semibold">مؤشر كتلة الجسم (BMI)</div>
+              <div class="text-2xl font-bold text-[#0a2540] mt-1 ltr font-display" id="bmiValueOutput">23.8 kg/m²</div>
+              <div class="text-xs font-bold text-teal-700 mt-1" id="bmiStatusOutput">وزن مثالي وصحي</div>
             </div>
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="text-xs text-slate-500 font-bold">تقييم سكر الدم الصائم</div>
-              <div class="text-2xl font-black text-sky-700 mt-1 ltr" id="glucoseValueOutput">92 mg/dL</div>
-              <div class="text-xs font-extrabold text-emerald-700 mt-1" id="glucoseStatusOutput">ضمن المعدل الطبيعي (70 - 99)</div>
+              <div class="text-xs text-slate-500 font-semibold">تقييم سكر الدم الصائم</div>
+              <div class="text-2xl font-bold text-sky-700 mt-1 ltr font-display" id="glucoseValueOutput">92 mg/dL</div>
+              <div class="text-xs font-bold text-teal-700 mt-1" id="glucoseStatusOutput">ضمن المعدل الطبيعي (70 - 99)</div>
             </div>
           </div>
 
-          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs text-slate-700 leading-relaxed font-semibold" id="healthCalcRecommendation">
+          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 text-xs text-slate-700 leading-relaxed" id="healthCalcRecommendation">
             مؤشراتك الحيوية الحالية متوازنة؛ ننصح بإجراء الفحص الدوري الشامل كل 6 أشهر للحفاظ على لياقتك وصحتك.
           </div>
         </div>
@@ -603,37 +624,37 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 6: PATIENT PORTAL (READ-ONLY FOR PATIENTS + E-PHARMACY ORDER) ==================== -->
+    <!-- ==================== VIEW 6: PATIENT PORTAL ==================== -->
     <section id="view-portal" class="view-section hidden py-8 px-4">
       <div class="max-w-7xl mx-auto space-y-6">
 
         <!-- Patient Identity Banner -->
-        <div class="bg-gradient-to-l from-blue-950 via-blue-900 to-sky-800 text-white rounded-2xl p-6 shadow-md flex flex-wrap justify-between items-center gap-6">
+        <div class="hero-surface text-white rounded-3xl p-6 sm:p-7 shadow-md flex flex-wrap justify-between items-center gap-6">
           <div class="flex items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center text-2xl font-black">
+            <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center text-2xl font-bold">
               ع
             </div>
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <h2 class="text-xl font-black" id="portalPatientName">عبدالرحمن نبيل خشافة</h2>
-                <span class="bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 text-xs px-2.5 py-0.5 rounded-full font-bold">ملف طبي موثق</span>
+                <h2 class="text-xl font-bold" id="portalPatientName">عبدالرحمن نبيل خشافة</h2>
+                <span class="bg-teal-400/20 text-teal-200 border border-teal-400/30 text-xs px-3 py-0.5 rounded-full font-bold">ملف طبي موثق</span>
               </div>
               <p class="text-xs sm:text-sm text-sky-200 mt-1">رقم الملف الطبي: <strong class="ltr">MRN-2026-1048</strong> | فصيلة الدم: <strong class="ltr">O+</strong> | الجوال: <strong class="ltr">779020100</strong></p>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-4 bg-white/10 rounded-xl p-3.5 border border-white/20 text-center">
+          <div class="grid grid-cols-3 gap-4 bg-white/10 rounded-2xl p-3.5 border border-white/20 text-center">
             <div class="px-2">
               <div class="text-xs text-sky-200">ضغط الدم</div>
-              <div class="text-sm font-black ltr">120/80</div>
+              <div class="text-sm font-bold ltr font-display">120/80</div>
             </div>
             <div class="px-2 border-x border-white/20">
               <div class="text-xs text-sky-200">نبض القلب</div>
-              <div class="text-sm font-black ltr">74 bpm</div>
+              <div class="text-sm font-bold ltr font-display">74 bpm</div>
             </div>
             <div class="px-2">
               <div class="text-xs text-sky-200">السكر الصائم</div>
-              <div class="text-sm font-black ltr">92 mg/dL</div>
+              <div class="text-sm font-bold ltr font-display">92 mg/dL</div>
             </div>
           </div>
         </div>
@@ -643,8 +664,8 @@
           <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
             <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-3 border-b border-slate-100">
               <div>
-                <h3 class="text-lg font-black text-slate-900">نتائج التحاليل المخبرية والأشعة المعتمدة</h3>
-                <p class="text-xs text-slate-500 font-semibold">تصدر هذه التقارير حصرياً من المختبر والأطباء المعالجين بعد اعتماد الفحص</p>
+                <h3 class="text-lg font-bold text-slate-900">نتائج التحاليل المخبرية والأشعة المعتمدة</h3>
+                <p class="text-xs text-slate-500">تصدر هذه التقارير حصرياً من المختبر والأطباء المعالجين بعد اعتماد الفحص</p>
               </div>
               <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-lg">للعرض والطباعة فقط</span>
             </div>
@@ -655,10 +676,10 @@
           <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
             <div class="mb-4 pb-3 border-b border-slate-100 flex justify-between items-center">
               <div>
-                <h3 class="text-lg font-black text-slate-900">الوصفات الطبية وصيدلية المجمع</h3>
-                <p class="text-xs text-slate-500 font-semibold">الأدوية المعتمدة من طبيبك مع إمكانية طلب تجهيزها من الصيدلية</p>
+                <h3 class="text-lg font-bold text-slate-900">الوصفات الطبية وصيدلية المجمع</h3>
+                <p class="text-xs text-slate-500">الأدوية المعتمدة من طبيبك مع إمكانية طلب تجهيزها من الصيدلية</p>
               </div>
-              <span class="bg-sky-50 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-lg">معتمدة</span>
+              <span class="bg-teal-50 text-teal-700 text-xs font-bold px-2.5 py-1 rounded-lg">معتمدة</span>
             </div>
             <div class="space-y-3" id="prescriptionsContainer"></div>
           </div>
@@ -673,8 +694,8 @@
 
         <!-- Guard Notice if somehow opened by Patient -->
         <div id="adminAccessDeniedBox" class="hidden bg-red-50 border border-red-200 rounded-2xl p-8 text-center space-y-3">
-          <div class="w-12 h-12 rounded-full bg-red-100 text-red-700 flex items-center justify-center mx-auto font-black text-xl">!</div>
-          <h3 class="text-xl font-black text-red-900">غير مصرح للمرضى بالدخول إلى لوحة الإدارة</h3>
+          <div class="w-12 h-12 rounded-full bg-red-100 text-red-700 flex items-center justify-center mx-auto font-bold text-xl">!</div>
+          <h3 class="text-xl font-bold text-red-900">غير مصرح للمرضى بالدخول إلى لوحة الإدارة</h3>
           <p class="text-sm text-red-700 max-w-md mx-auto">هذه اللوحة مخصصة حصرياً لإدارة المجمع الطبي والأطباء الاستشاريين. لا يمكن للمريض إضافة أطباء أو تعديل سجلات المجمع.</p>
           <button type="button" onclick="switchView('home')" class="bg-red-700 hover:bg-red-600 text-white font-bold px-5 py-2.5 rounded-xl text-xs">العودة للصفحة الرئيسية</button>
         </div>
@@ -684,19 +705,19 @@
           <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-wrap justify-between items-center gap-4">
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-2xl font-black text-slate-900" id="staffPortalTitle">لوحة إدارة المجمع الطبي</h2>
-                <span id="staffRoleBadge" class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-0.5 rounded-full border border-amber-300">صلاحية الإدارة العليا</span>
+                <h2 class="text-2xl font-bold text-slate-900" id="staffPortalTitle">لوحة إدارة المجمع الطبي</h2>
+                <span id="staffRoleBadge" class="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-0.5 rounded-full border border-amber-300">صلاحية الإدارة العليا</span>
               </div>
-              <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">متابعة مواعيد المراجعين، إصدار التقارير المخبرية والوصفات، وإدارة الكادر الطبي</p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">متابعة مواعيد المراجعين، إصدار التقارير المخبرية والوصفات، وإدارة الكادر الطبي</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="openIssuePrescriptionModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-xs">
+              <button type="button" onclick="openIssuePrescriptionModal()" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-xs">
                 + كتابة وصفة طبية لمريض
               </button>
               <button type="button" onclick="openUploadReportModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-xs">
                 + إصدار تقرير مختبر / أشعة لمريض
               </button>
-              <button type="button" id="btnAddDoctorAdminOnly" onclick="openAddDoctorModal()" class="bg-blue-950 hover:bg-blue-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-xs">
+              <button type="button" id="btnAddDoctorAdminOnly" onclick="openAddDoctorModal()" class="bg-[#0a2540] hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-xs">
                 + إضافة طبيب جديد للمجمع (للإدارة فقط)
               </button>
             </div>
@@ -705,34 +726,34 @@
           <!-- Admin KPI Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-              <div class="text-xs text-slate-500 font-bold">إجمالي الحجوزات المسجلة</div>
-              <div class="text-2xl font-black text-blue-950 mt-1" id="adminTotalBookings">3</div>
-              <div class="text-xs text-emerald-600 font-bold mt-1">جاهزة للاستقبال</div>
+              <div class="text-xs text-slate-500 font-semibold">إجمالي الحجوزات المسجلة</div>
+              <div class="text-2xl font-bold text-[#0a2540] mt-1 font-display" id="adminTotalBookings">3</div>
+              <div class="text-xs text-teal-600 font-bold mt-1">جاهزة للاستقبال</div>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-              <div class="text-xs text-slate-500 font-bold">الأطباء المعتمدون بالمجمع</div>
-              <div class="text-2xl font-black text-sky-600 mt-1" id="adminTotalDoctors">8</div>
-              <div class="text-xs text-slate-500 font-semibold mt-1">تحت إشراف الإدارة الطبية</div>
+              <div class="text-xs text-slate-500 font-semibold">الأطباء المعتمدون بالمجمع</div>
+              <div class="text-2xl font-bold text-sky-600 mt-1 font-display" id="adminTotalDoctors">8</div>
+              <div class="text-xs text-slate-500 mt-1">تحت إشراف الإدارة الطبية</div>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-              <div class="text-xs text-slate-500 font-bold">التقارير المخبرية الصادرة</div>
-              <div class="text-2xl font-black text-emerald-600 mt-1" id="adminTotalReports">3</div>
-              <div class="text-xs text-slate-500 font-semibold mt-1">معتمدة في ملفات المرضى</div>
+              <div class="text-xs text-slate-500 font-semibold">التقارير المخبرية الصادرة</div>
+              <div class="text-2xl font-bold text-teal-600 mt-1 font-display" id="adminTotalReports">3</div>
+              <div class="text-xs text-slate-500 mt-1">معتمدة في ملفات المرضى</div>
             </div>
             <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-              <div class="text-xs text-slate-500 font-bold">مستوى الصلاحية الحالي</div>
-              <div class="text-base font-black text-amber-700 mt-1" id="adminCurrentRoleText">مدير النظام الطبي</div>
-              <div class="text-xs text-slate-500 font-semibold mt-1">تحكم كامل بالنظام</div>
+              <div class="text-xs text-slate-500 font-semibold">مستوى الصلاحية الحالي</div>
+              <div class="text-base font-bold text-amber-700 mt-1" id="adminCurrentRoleText">مدير النظام الطبي</div>
+              <div class="text-xs text-slate-500 mt-1">تحكم كامل بالنظام</div>
             </div>
           </div>
 
           <!-- Admin Bookings Management Table -->
           <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
-            <h3 class="text-lg font-black text-slate-900 mb-4">جدول إدارة مواعيد المراجعين</h3>
+            <h3 class="text-lg font-bold text-slate-900 mb-4">جدول إدارة مواعيد المراجعين</h3>
             <div class="overflow-x-auto">
               <table class="w-full text-right text-sm border-collapse">
                 <thead>
-                  <tr class="bg-slate-900 text-white">
+                  <tr class="bg-[#0a2540] text-white">
                     <th class="p-3 rounded-tr-xl">رقم التذكرة</th>
                     <th class="p-3">اسم المراجع</th>
                     <th class="p-3">الجوال</th>
@@ -759,13 +780,13 @@
   <div id="ticketModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200" id="printableTicket">
       <div class="text-center border-b border-dashed border-slate-300 pb-4 mb-4">
-        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-2 font-black text-xl">✓</div>
-        <h3 class="text-lg font-black text-slate-900">تذكرة حجز موعد طبي مؤكدة</h3>
-        <p class="text-xs text-slate-500 font-semibold">مجمع رعاية الطبي التخصصي</p>
+        <div class="w-12 h-12 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center mx-auto mb-2 font-bold text-xl">✓</div>
+        <h3 class="text-lg font-bold text-slate-900">تذكرة حجز موعد طبي مؤكدة</h3>
+        <p class="text-xs text-slate-500">مجمع رعاية الطبي التخصصي</p>
       </div>
       <div class="space-y-2.5 text-sm" id="ticketDetailsBody"></div>
       <div class="mt-6 pt-4 border-t border-slate-200 flex gap-2">
-        <button type="button" onclick="window.print()" class="flex-1 bg-blue-950 hover:bg-blue-900 text-white font-bold py-2.5 rounded-xl text-xs">
+        <button type="button" onclick="window.print()" class="flex-1 bg-[#0a2540] hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs">
           طباعة التذكرة
         </button>
         <button type="button" onclick="closeModal('ticketModal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl text-xs">
@@ -792,15 +813,15 @@
   <!-- 4. Issue Official Medical Report Modal (Staff Only) -->
   <div id="uploadReportModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-      <h3 class="text-lg font-black text-slate-900 mb-1">إصدار تقرير مختبر أو أشعة معتمد</h3>
-      <p class="text-xs text-slate-500 mb-4 font-semibold">متاح للأطباء وإدارة المختبر فقط لإرساله إلى ملف المريض</p>
+      <h3 class="text-lg font-bold text-slate-900 mb-1">إصدار تقرير مختبر أو أشعة معتمد</h3>
+      <p class="text-xs text-slate-500 mb-4">متاح للأطباء وإدارة المختبر فقط لإرساله إلى ملف المريض</p>
       <form onsubmit="submitNewLabReport(event)" class="space-y-3">
         <div>
-          <label for="newRepTitle" class="block text-xs font-bold text-slate-700 mb-1">اسم الفحص أو التقرير *</label>
+          <label for="newRepTitle" class="block text-xs font-semibold text-slate-700 mb-1">اسم الفحص أو التقرير *</label>
           <input type="text" id="newRepTitle" required placeholder="مثال: فحص صورة الدم الكاملة (CBC)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
         </div>
         <div>
-          <label for="newRepCategory" class="block text-xs font-bold text-slate-700 mb-1">القسم المُصدر</label>
+          <label for="newRepCategory" class="block text-xs font-semibold text-slate-700 mb-1">القسم المُصدر</label>
           <select id="newRepCategory" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
             <option value="المختبر والتحاليل الطبية">المختبر والتحاليل الطبية</option>
             <option value="مركز الأشعة التشخيصية">مركز الأشعة التشخيصية</option>
@@ -808,7 +829,7 @@
           </select>
         </div>
         <div>
-          <label for="newRepSummary" class="block text-xs font-bold text-slate-700 mb-1">النتيجة الطبية المعتمدة *</label>
+          <label for="newRepSummary" class="block text-xs font-semibold text-slate-700 mb-1">النتيجة الطبية المعتمدة *</label>
           <textarea id="newRepSummary" rows="2" required placeholder="اكتب تفاصيل النتيجة الطبية والتوصية..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea>
         </div>
         <div class="flex gap-2 pt-2">
@@ -822,15 +843,15 @@
   <!-- 5. Add New Doctor Modal (Strictly Admin Only) -->
   <div id="addDoctorModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-      <h3 class="text-lg font-black text-slate-900 mb-1">إضافة طبيب جديد للكادر الطبي</h3>
-      <p class="text-xs text-slate-500 mb-4 font-semibold">صلاحية حصرية لإدارة المجمع الطبي</p>
+      <h3 class="text-lg font-bold text-slate-900 mb-1">إضافة طبيب جديد للكادر الطبي</h3>
+      <p class="text-xs text-slate-500 mb-4">صلاحية حصرية لإدارة المجمع الطبي</p>
       <form onsubmit="submitNewDoctor(event)" class="space-y-3">
         <div>
-          <label for="newDocName" class="block text-xs font-bold text-slate-700 mb-1">اسم الطبيب *</label>
+          <label for="newDocName" class="block text-xs font-semibold text-slate-700 mb-1">اسم الطبيب *</label>
           <input type="text" id="newDocName" required placeholder="مثال: د. مازن الحميري" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
         </div>
         <div>
-          <label for="newDocSpec" class="block text-xs font-bold text-slate-700 mb-1">التخصص *</label>
+          <label for="newDocSpec" class="block text-xs font-semibold text-slate-700 mb-1">التخصص *</label>
           <select id="newDocSpec" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
             <option value="القلب والأوعية الدموية">القلب والأوعية الدموية</option>
             <option value="طب الأطفال وحديثي الولادة">طب الأطفال وحديثي الولادة</option>
@@ -841,16 +862,16 @@
           </select>
         </div>
         <div>
-          <label for="newDocDegree" class="block text-xs font-bold text-slate-700 mb-1">المؤهل العلمي والخبرة *</label>
+          <label for="newDocDegree" class="block text-xs font-semibold text-slate-700 mb-1">المؤهل العلمي والخبرة *</label>
           <input type="text" id="newDocDegree" required placeholder="مثال: استشاري - خبرة 12 عاماً" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label for="newDocFee" class="block text-xs font-bold text-slate-700 mb-1">رسوم الكشفية</label>
+            <label for="newDocFee" class="block text-xs font-semibold text-slate-700 mb-1">رسوم الكشفية</label>
             <input type="text" id="newDocFee" value="5,000 ر.ي" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
           </div>
           <div>
-            <label for="newDocShift" class="block text-xs font-bold text-slate-700 mb-1">فترة الدوام</label>
+            <label for="newDocShift" class="block text-xs font-semibold text-slate-700 mb-1">فترة الدوام</label>
             <select id="newDocShift" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
               <option value="صباحاً">صباحاً (8 ص - 1 م)</option>
               <option value="مساءً">مساءً (4 م - 9 م)</option>
@@ -858,7 +879,7 @@
           </div>
         </div>
         <div class="flex gap-2 pt-2">
-          <button type="submit" class="flex-1 bg-blue-950 hover:bg-blue-900 text-white font-bold py-2.5 rounded-xl text-sm">اعتماد الطبيب</button>
+          <button type="submit" class="flex-1 bg-[#0a2540] hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">اعتماد الطبيب</button>
           <button type="button" onclick="closeModal('addDoctorModal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">إلغاء</button>
         </div>
       </form>
@@ -868,15 +889,15 @@
   <!-- 6. Role-Based Login Modal -->
   <div id="authModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-      <h3 class="text-lg font-black text-slate-900 mb-1">بوابة الدخول والتحكم بالصلاحيات</h3>
-      <p class="text-xs text-slate-500 mb-4 font-semibold">اختر نوع الحساب لتجربة الصلاحيات (المريض لا يمكنه الدخول للوحة الإدارة أو إضافة أطباء)</p>
+      <h3 class="text-lg font-bold text-slate-900 mb-1">بوابة الدخول والتحكم بالصلاحيات</h3>
+      <p class="text-xs text-slate-500 mb-4">اختر نوع الحساب لتجربة الصلاحيات (المريض لا يمكنه الدخول للوحة الإدارة أو إضافة أطباء)</p>
       <form onsubmit="handleUserLogin(event)" class="space-y-3.5">
         <div>
-          <label for="loginNameInput" class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل *</label>
+          <label for="loginNameInput" class="block text-xs font-semibold text-slate-700 mb-1">الاسم الكامل *</label>
           <input type="text" id="loginNameInput" value="عبدالرحمن نبيل خشافة" required class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm">
         </div>
         <div>
-          <label for="loginRoleSelect" class="block text-xs font-bold text-slate-700 mb-1">مستوى الصلاحية (نوع الحساب)</label>
+          <label for="loginRoleSelect" class="block text-xs font-semibold text-slate-700 mb-1">مستوى الصلاحية (نوع الحساب)</label>
           <select id="loginRoleSelect" onchange="toggleStaffPinField()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm">
             <option value="patient">حساب مراجع / مريض (تصفح وحجز مواعيد وعرض النتائج فقط)</option>
             <option value="doctor">حساب طبيب استشاري (إدارة المواعيد وإصدار تقارير المختبر)</option>
@@ -884,7 +905,7 @@
           </select>
         </div>
         <div id="staffPinGroup" class="hidden">
-          <label for="staffPinInput" class="block text-xs font-bold text-slate-700 mb-1">رمز تحقق الكادر / الإدارة (الرمز التجريبي: <span class="ltr text-sky-700">2026</span>)</label>
+          <label for="staffPinInput" class="block text-xs font-semibold text-slate-700 mb-1">رمز تحقق الكادر / الإدارة (الرمز التجريبي: <span class="ltr text-sky-700 font-bold">2026</span>)</label>
           <input type="password" id="staffPinInput" value="2026" placeholder="أدخل رمز 2026" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm">
         </div>
         <div class="flex gap-2 pt-2">
@@ -898,23 +919,23 @@
   <!-- 7. Issue Prescription Modal (Doctor/Admin Only) -->
   <div id="issuePrescriptionModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-      <h3 class="text-lg font-black text-slate-900 mb-1">إصدار وصفة طبية إلكترونية</h3>
-      <p class="text-xs text-slate-500 mb-4 font-semibold">تضاف مباشرة إلى ملف المريض وصيدلية المجمع</p>
+      <h3 class="text-lg font-bold text-slate-900 mb-1">إصدار وصفة طبية إلكترونية</h3>
+      <p class="text-xs text-slate-500 mb-4">تضاف مباشرة إلى ملف المريض وصيدلية المجمع</p>
       <form onsubmit="submitNewPrescription(event)" class="space-y-3">
         <div>
-          <label for="newRxDrug" class="block text-xs font-bold text-slate-700 mb-1">اسم الدواء والتركيز *</label>
+          <label for="newRxDrug" class="block text-xs font-semibold text-slate-700 mb-1">اسم الدواء والتركيز *</label>
           <input type="text" id="newRxDrug" required placeholder="مثال: Amoxicillin 500mg" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
         </div>
         <div>
-          <label for="newRxDose" class="block text-xs font-bold text-slate-700 mb-1">الجرعة وطريقة الاستخدام *</label>
+          <label for="newRxDose" class="block text-xs font-semibold text-slate-700 mb-1">الجرعة وطريقة الاستخدام *</label>
           <input type="text" id="newRxDose" required placeholder="مثال: كبسولة كل 8 ساعات بعد الأكل" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
         </div>
         <div>
-          <label for="newRxDuration" class="block text-xs font-bold text-slate-700 mb-1">مدة العلاج *</label>
+          <label for="newRxDuration" class="block text-xs font-semibold text-slate-700 mb-1">مدة العلاج *</label>
           <input type="text" id="newRxDuration" value="لمدة 7 أيام" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
         </div>
         <div class="flex gap-2 pt-2">
-          <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm">اعتماد الوصفة</button>
+          <button type="submit" class="flex-1 bg-teal-600 hover:bg-teal-500 text-white font-bold py-2.5 rounded-xl text-sm">اعتماد الوصفة</button>
           <button type="button" onclick="closeModal('issuePrescriptionModal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">إلغاء</button>
         </div>
       </form>
@@ -925,27 +946,27 @@
   <div id="emergencyModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-500">
       <div class="flex items-center gap-3 pb-3 border-b border-slate-200 mb-4">
-        <div class="w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-black text-xl">!</div>
+        <div class="w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-bold text-xl">!</div>
         <div>
-          <h3 class="text-lg font-black text-rose-900">وحدة الطوارئ والإسعاف السريع 24/7</h3>
-          <p class="text-xs text-slate-500 font-semibold">خط الطوارئ المباشر: <strong class="ltr text-rose-600">779020100</strong></p>
+          <h3 class="text-lg font-bold text-rose-900">وحدة الطوارئ والإسعاف السريع 24/7</h3>
+          <p class="text-xs text-slate-500">خط الطوارئ المباشر: <strong class="ltr text-rose-600">779020100</strong></p>
         </div>
       </div>
       <form onsubmit="submitEmergencyRequest(event)" class="space-y-3">
         <div>
-          <label for="emgName" class="block text-xs font-bold text-slate-700 mb-1">اسم المبلغ أو المريض *</label>
+          <label for="emgName" class="block text-xs font-semibold text-slate-700 mb-1">اسم المبلغ أو المريض *</label>
           <input type="text" id="emgName" required placeholder="أدخل الاسم" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
         </div>
         <div>
-          <label for="emgPhone" class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف للتواصل الفوري *</label>
+          <label for="emgPhone" class="block text-xs font-semibold text-slate-700 mb-1">رقم الهاتف للتواصل الفوري *</label>
           <input type="tel" id="emgPhone" required placeholder="77xxxxxxx" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
         </div>
         <div>
-          <label for="emgLocation" class="block text-xs font-bold text-slate-700 mb-1">الموقع أو نوع الحالة الطارئة *</label>
+          <label for="emgLocation" class="block text-xs font-semibold text-slate-700 mb-1">الموقع أو نوع الحالة الطارئة *</label>
           <input type="text" id="emgLocation" required placeholder="مثال: اشتباه أزمة قلبية / حادث مروري - العنوان..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
         </div>
         <div class="flex gap-2 pt-2">
-          <button type="submit" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-black py-2.5 rounded-xl text-sm">إرسال بلاغ طوارئ فوري</button>
+          <button type="submit" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl text-sm">إرسال بلاغ طوارئ فوري</button>
           <button type="button" onclick="closeModal('emergencyModal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">إغلاق</button>
         </div>
       </form>
@@ -953,33 +974,33 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toastNotification" class="fixed bottom-5 left-5 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border-r-4 border-emerald-400 text-sm font-bold z-50 hidden max-w-sm"></div>
+  <div id="toastNotification" class="fixed bottom-5 left-5 bg-[#061527] text-white px-5 py-3.5 rounded-xl shadow-2xl border-r-4 border-teal-400 text-sm font-bold z-50 hidden max-w-sm"></div>
 
   <!-- Footer -->
-  <footer class="bg-slate-950 text-slate-300 pt-12 pb-8 px-4 mt-12 border-t border-slate-800">
+  <footer class="bg-[#061527] text-slate-300 pt-12 pb-8 px-4 mt-12 border-t border-slate-800">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
       <div class="md:col-span-2 space-y-3">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-sky-600 flex items-center justify-center text-white font-black">+</div>
-          <h4 class="text-lg font-black text-white">مجمع رعاية الطبي التخصصي</h4>
+          <div class="w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center text-white font-bold">+</div>
+          <h4 class="text-lg font-bold text-white">مجمع رعاية الطبي التخصصي</h4>
         </div>
         <p class="text-xs sm:text-sm text-slate-400 max-w-md leading-relaxed">
           صرح طبي متكامل يقدم أرقى خدمات الرعاية الصحية الأولية والتخصصية، مدعوماً ببوابة إلكترونية حديثة لحجز المواعيد وإدارة الملفات الصحية ونتائج المختبر والأشعة.
         </p>
       </div>
       <div>
-        <h5 class="text-sm font-black text-white mb-3">أقسام البوابة</h5>
+        <h5 class="text-sm font-bold text-white mb-3">أقسام البوابة</h5>
         <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
-          <li><button type="button" onclick="switchView('doctors')" class="hover:text-sky-400">دليل الأطباء والاستشاريين</button></li>
-          <li><button type="button" onclick="switchView('booking')" class="hover:text-sky-400">حجز موعد طبي</button></li>
-          <li><button type="button" onclick="switchView('packages')" class="hover:text-sky-400">باقات الفحص الشامل</button></li>
-          <li><button type="button" onclick="switchView('portal')" class="hover:text-sky-400">الملف الصحي والنتائج</button></li>
+          <li><button type="button" onclick="switchView('doctors')" class="hover:text-teal-400">دليل الأطباء والاستشاريين</button></li>
+          <li><button type="button" onclick="switchView('booking')" class="hover:text-teal-400">حجز موعد طبي</button></li>
+          <li><button type="button" onclick="switchView('packages')" class="hover:text-teal-400">باقات الفحص الشامل</button></li>
+          <li><button type="button" onclick="switchView('portal')" class="hover:text-teal-400">الملف الصحي والنتائج</button></li>
         </ul>
       </div>
       <div>
-        <h5 class="text-sm font-black text-white mb-3">معلومات التواصل</h5>
+        <h5 class="text-sm font-bold text-white mb-3">معلومات التواصل</h5>
         <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
-          <li>هاتف الحجز الموحد: <span class="ltr text-sky-400 font-bold">779020100</span></li>
+          <li>هاتف الحجز الموحد: <span class="ltr text-teal-400 font-bold">779020100</span></li>
           <li>قسم الطوارئ: مفتوح 24 ساعة</li>
           <li>البريد الرسمي: <span class="ltr">info@reayamedical.com</span></li>
         </ul>
@@ -993,6 +1014,17 @@
 
   <!-- APPLICATION SCRIPT -->
   <script>
+    const deptIcons = [
+      '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>',
+      '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+      '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>',
+      '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>',
+      '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>',
+      '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>',
+      '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>',
+      '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>'
+    ];
+
     const initialData = {
       currentRole: "patient",
       currentUserName: "عبدالرحمن نبيل خشافة",
@@ -1000,10 +1032,10 @@
         { name: "القلب والأوعية الدموية", desc: "تخطيط القلب، الإيكو، القسطرة التشخيصية، ومتابعة ضغط الدم والشرايين", count: "4 استشاريين", color: "bg-rose-50 text-rose-600 border-rose-200" },
         { name: "طب الأطفال وحديثي الولادة", desc: "متابعة النمو والتغذية، التطعيمات، وعلاج أمراض وحساسية الأطفال", count: "5 أطباء", color: "bg-sky-50 text-sky-600 border-sky-200" },
         { name: "جراحة العظام والمفاصل", desc: "علاج الكسور، خشونة الركبة والعمود الفقري، وإصابات الملاعب", count: "4 استشاريين", color: "bg-amber-50 text-amber-600 border-amber-200" },
-        { name: "الباطنية والجهاز الهضمي", desc: "تشخيص وعلاج أمراض المعدة والقولون والكبد والسكري والغدد الصماء", count: "6 أطباء", color: "bg-emerald-50 text-emerald-600 border-emerald-200" },
+        { name: "الباطنية والجهاز الهضمي", desc: "تشخيص وعلاج أمراض المعدة والقولون والكبد والسكري والغدد الصماء", count: "6 أطباء", color: "bg-teal-50 text-teal-600 border-teal-200" },
         { name: "الجلدية والتجميل والليزر", desc: "علاج الأمراض الجلدية المزمنة، العناية بالبشرة، والليزر العلاجي", count: "3 أخصائيين", color: "bg-purple-50 text-purple-600 border-purple-200" },
         { name: "طب وجراحة العيون", desc: "فحص النظر وقاع العين، علاج الشبكية، والمياه البيضاء والزرقاء", count: "3 استشاريين", color: "bg-indigo-50 text-indigo-600 border-indigo-200" },
-        { name: "المختبر والتحاليل الطبية", desc: "فحوصات الدم الشاملة، الهرمونات، الفيتامينات، والمؤشرات الحيوية", count: "24/7", color: "bg-teal-50 text-teal-600 border-teal-200" },
+        { name: "المختبر والتحاليل الطبية", desc: "فحوصات الدم الشاملة، الهرمونات، الفيتامينات، والمؤشرات الحيوية", count: "24/7", color: "bg-emerald-50 text-emerald-600 border-emerald-200" },
         { name: "مركز الأشعة التشخيصية", desc: "الأشعة السينية الرقمية، المقطعية، والموجات فوق الصوتية (السونار)", count: "24/7", color: "bg-blue-50 text-blue-600 border-blue-200" }
       ],
       doctors: [
@@ -1255,7 +1287,7 @@
 
     function loadState() {
       try {
-        const saved = localStorage.getItem("reaya_medical_portal_v3");
+        const saved = localStorage.getItem("reaya_medical_portal_v4");
         if (saved) {
           const parsed = JSON.parse(saved);
           if (!parsed.currentRole) parsed.currentRole = "patient";
@@ -1267,7 +1299,7 @@
 
     function saveState() {
       try {
-        localStorage.setItem("reaya_medical_portal_v3", JSON.stringify(state));
+        localStorage.setItem("reaya_medical_portal_v4", JSON.stringify(state));
       } catch (e) {}
     }
 
@@ -1295,14 +1327,14 @@
       if (role === "patient") {
         navStaffTab.classList.add("hidden");
         roleBadgeTop.textContent = "حساب مراجع (مريض): " + state.currentUserName;
-        roleBadgeTop.className = "bg-slate-800 text-sky-300 border border-slate-700 px-2.5 py-0.5 rounded-full font-bold text-[11px]";
+        roleBadgeTop.className = "bg-slate-800/90 text-teal-300 border border-slate-700 px-3 py-0.5 rounded-full font-semibold text-[11px]";
         adminDeniedBox.classList.remove("hidden");
         adminAuthContent.classList.add("hidden");
       } else if (role === "doctor") {
         navStaffTab.classList.remove("hidden");
         navStaffTab.textContent = "بوابة الطبيب المعالج";
         roleBadgeTop.textContent = "حساب طبيب استشاري: " + state.currentUserName;
-        roleBadgeTop.className = "bg-emerald-900/80 text-emerald-200 border border-emerald-600 px-2.5 py-0.5 rounded-full font-bold text-[11px]";
+        roleBadgeTop.className = "bg-teal-900/80 text-teal-200 border border-teal-600 px-3 py-0.5 rounded-full font-semibold text-[11px]";
         adminDeniedBox.classList.add("hidden");
         adminAuthContent.classList.remove("hidden");
         btnAddDoctorAdminOnly.classList.add("hidden");
@@ -1313,7 +1345,7 @@
         navStaffTab.classList.remove("hidden");
         navStaffTab.textContent = "لوحة إدارة المجمع";
         roleBadgeTop.textContent = "إدارة المجمع الطبي: " + state.currentUserName;
-        roleBadgeTop.className = "bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full font-bold text-[11px]";
+        roleBadgeTop.className = "bg-amber-500/20 text-amber-300 border border-amber-400/40 px-3 py-0.5 rounded-full font-semibold text-[11px]";
         adminDeniedBox.classList.add("hidden");
         adminAuthContent.classList.remove("hidden");
         btnAddDoctorAdminOnly.classList.remove("hidden");
@@ -1349,9 +1381,9 @@
       box.classList.remove("hidden");
       if (found) {
         box.innerHTML =
-          '<div><strong>التذكرة <span class="ltr text-sky-700">' + found.ref + '</span>:</strong> المراجع ' + found.patient + ' — ' + found.doctor + ' (' + found.date + ' ' + found.time + ')</div>' +
-          '<div class="flex items-center gap-2"><span class="bg-emerald-100 text-emerald-800 text-xs font-black px-2.5 py-1 rounded-full">الحالة: ' + found.status + ' | رقم الدور بالعيادة: 3</span>' +
-          '<button type="button" onclick="viewTicketByRef(\'' + found.ref + '\')" class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-lg">طباعة التذكرة</button></div>';
+          '<div><strong>التذكرة <span class="ltr text-teal-700">' + found.ref + '</span>:</strong> المراجع ' + found.patient + ' — ' + found.doctor + ' (' + found.date + ' ' + found.time + ')</div>' +
+          '<div class="flex items-center gap-2"><span class="bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-1 rounded-full">الحالة: ' + found.status + ' | رقم الدور بالعيادة: 3</span>' +
+          '<button type="button" onclick="viewTicketByRef(\'' + found.ref + '\')" class="bg-[#0a2540] text-white text-xs font-bold px-3 py-1 rounded-lg">طباعة التذكرة</button></div>';
       } else {
         box.innerHTML = '<div class="text-rose-700 font-bold">لم يتم العثور على تذكرة بهذا الرقم، تأكد من رقم المرجع مثل RY-8041.</div>';
       }
@@ -1433,18 +1465,18 @@
     function renderDepartments() {
       const grid = document.getElementById("departmentsGrid");
       grid.innerHTML = state.departments.map(function (dept, idx) {
-        const numStr = "0" + (idx + 1);
+        const iconSvg = deptIcons[idx % deptIcons.length];
         return (
           '<div class="bg-white rounded-2xl p-5 border border-slate-200/90 card-elevated flex flex-col justify-between">' +
             '<div>' +
               '<div class="flex justify-between items-center mb-3.5">' +
-                '<div class="w-11 h-11 rounded-2xl border flex items-center justify-center font-black text-sm ' + (dept.color || "bg-sky-50 text-sky-600 border-sky-200") + '">' + numStr + '</div>' +
-                '<span class="text-xs font-extrabold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">' + dept.count + '</span>' +
+                '<div class="w-11 h-11 rounded-2xl border flex items-center justify-center ' + (dept.color || "bg-teal-50 text-teal-600 border-teal-200") + '">' + iconSvg + '</div>' +
+                '<span class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">' + dept.count + '</span>' +
               '</div>' +
-              '<h4 class="font-black text-slate-900 text-base mb-1.5">' + dept.name + '</h4>' +
-              '<p class="text-xs text-slate-500 leading-relaxed mb-5 font-medium">' + dept.desc + '</p>' +
+              '<h4 class="font-bold text-slate-900 text-base mb-1.5">' + dept.name + '</h4>' +
+              '<p class="text-xs text-slate-500 leading-relaxed mb-5">' + dept.desc + '</p>' +
             '</div>' +
-            '<button type="button" onclick="filterDoctorsByDepartment(\'' + dept.name + '\')" class="w-full bg-slate-50 hover:bg-sky-600 hover:text-white text-sky-700 font-extrabold text-xs py-2.5 rounded-xl border border-slate-200 transition">' +
+            '<button type="button" onclick="filterDoctorsByDepartment(\'' + dept.name + '\')" class="w-full bg-slate-50 hover:bg-teal-600 hover:text-white text-teal-700 font-bold text-xs py-2.5 rounded-xl border border-slate-200 transition">' +
               'استعراض الأطباء وحجز موعد' +
             '</button>' +
           '</div>'
@@ -1532,24 +1564,26 @@
             '<div>' +
               '<div class="flex justify-between items-start gap-3 mb-3">' +
                 '<div class="flex items-center gap-3">' +
-                  '<div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-950 to-sky-600 text-white flex items-center justify-center font-black text-lg shadow-xs">د</div>' +
+                  '<div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#0a2540] to-teal-600 text-white flex items-center justify-center shadow-xs shrink-0">' +
+                    '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>' +
+                  '</div>' +
                   '<div>' +
-                    '<h3 class="font-black text-slate-900 text-base">' + doc.name + '</h3>' +
-                    '<span class="inline-block bg-sky-50 text-sky-700 border border-sky-200/60 text-xs font-extrabold px-2.5 py-0.5 rounded-md mt-0.5">' + doc.specialty + '</span>' +
+                    '<h3 class="font-bold text-slate-900 text-base">' + doc.name + '</h3>' +
+                    '<span class="inline-block bg-teal-50 text-teal-700 border border-teal-200/70 text-xs font-bold px-2.5 py-0.5 rounded-md mt-0.5">' + doc.specialty + '</span>' +
                   '</div>' +
                 '</div>' +
-                '<span class="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-black px-2.5 py-0.5 rounded-lg">★ ' + doc.rating + '</span>' +
+                '<span class="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded-lg">★ ' + doc.rating + '</span>' +
               '</div>' +
-              '<p class="text-xs font-extrabold text-slate-700 mb-2">' + doc.degree + '</p>' +
-              '<p class="text-xs text-slate-500 leading-relaxed mb-4 font-medium">' + doc.bio + '</p>' +
+              '<p class="text-xs font-bold text-slate-700 mb-2">' + doc.degree + '</p>' +
+              '<p class="text-xs text-slate-500 leading-relaxed mb-4">' + doc.bio + '</p>' +
               '<div class="bg-slate-50 rounded-xl p-3.5 text-xs space-y-1.5 border border-slate-200/70 mb-4">' +
-                '<div class="flex justify-between"><span class="text-slate-500 font-semibold">أوقات الدوام:</span><strong class="text-slate-800">' + doc.schedule + '</strong></div>' +
-                '<div class="flex justify-between"><span class="text-slate-500 font-semibold">الخبرة العملية:</span><strong class="text-slate-800">' + doc.experience + '</strong></div>' +
-                '<div class="flex justify-between"><span class="text-slate-500 font-semibold">رسوم الكشفية:</span><strong class="text-sky-700 font-black">' + doc.fee + '</strong></div>' +
+                '<div class="flex justify-between"><span class="text-slate-500">أوقات الدوام:</span><strong class="text-slate-800">' + doc.schedule + '</strong></div>' +
+                '<div class="flex justify-between"><span class="text-slate-500">الخبرة العملية:</span><strong class="text-slate-800">' + doc.experience + '</strong></div>' +
+                '<div class="flex justify-between"><span class="text-slate-500">رسوم الكشفية:</span><strong class="text-teal-700 font-bold">' + doc.fee + '</strong></div>' +
               '</div>' +
             '</div>' +
             '<div class="flex gap-2">' +
-              '<button type="button" onclick="bookWithDoctor(' + doc.id + ')" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-extrabold py-2.5 rounded-xl text-xs transition shadow-xs">حجز موعد</button>' +
+              '<button type="button" onclick="bookWithDoctor(' + doc.id + ')" class="flex-1 bg-teal-600 hover:bg-teal-500 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-xs">حجز موعد</button>' +
               '<button type="button" onclick="showDoctorModal(' + doc.id + ')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3.5 py-2.5 rounded-xl text-xs transition">السيرة الطبية</button>' +
             '</div>' +
           '</div>'
@@ -1579,23 +1613,23 @@
       const content = document.getElementById("doctorModalContent");
       content.innerHTML =
         '<div class="flex items-center gap-3.5 pb-4 border-b border-slate-200 mb-4">' +
-          '<div class="w-14 h-14 rounded-2xl bg-blue-950 text-white flex items-center justify-center font-black text-xl">د</div>' +
+          '<div class="w-14 h-14 rounded-2xl bg-[#0a2540] text-white flex items-center justify-center font-bold text-xl">د</div>' +
           '<div>' +
-            '<h3 class="text-lg font-black text-slate-900">' + doc.name + '</h3>' +
-            '<p class="text-xs font-extrabold text-sky-600">' + doc.specialty + ' | خبرة ' + doc.experience + '</p>' +
+            '<h3 class="text-lg font-bold text-slate-900">' + doc.name + '</h3>' +
+            '<p class="text-xs font-bold text-teal-600">' + doc.specialty + ' | خبرة ' + doc.experience + '</p>' +
           '</div>' +
         '</div>' +
         '<div class="space-y-3 text-sm">' +
-          '<p class="text-slate-800 font-extrabold">' + doc.degree + '</p>' +
+          '<p class="text-slate-800 font-bold">' + doc.degree + '</p>' +
           '<p class="text-slate-600 text-xs leading-relaxed">' + doc.bio + '</p>' +
           '<div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs space-y-2">' +
             '<div class="flex justify-between"><span>مواعيد العيادة:</span><strong>' + doc.schedule + '</strong></div>' +
-            '<div class="flex justify-between"><span>رسوم الكشف:</span><strong class="text-sky-700">' + doc.fee + '</strong></div>' +
+            '<div class="flex justify-between"><span>رسوم الكشف:</span><strong class="text-teal-700">' + doc.fee + '</strong></div>' +
             '<div class="flex justify-between"><span>تقييم المراجعين:</span><strong class="text-amber-600">★ ' + doc.rating + ' من 5.0</strong></div>' +
           '</div>' +
         '</div>' +
         '<div class="mt-5 flex gap-2">' +
-          '<button type="button" onclick="closeModal(\'doctorProfileModal\'); bookWithDoctor(' + doc.id + ');" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-extrabold py-2.5 rounded-xl text-xs">احجز موعداً مع الطبيب</button>' +
+          '<button type="button" onclick="closeModal(\'doctorProfileModal\'); bookWithDoctor(' + doc.id + ');" class="flex-1 bg-teal-600 hover:bg-teal-500 text-white font-bold py-2.5 rounded-xl text-xs">احجز موعداً مع الطبيب</button>' +
           '<button type="button" onclick="closeModal(\'doctorProfileModal\')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs">إغلاق</button>' +
         '</div>';
       openModal("doctorProfileModal");
@@ -1648,13 +1682,13 @@
     function showTicketModal(booking) {
       const body = document.getElementById("ticketDetailsBody");
       body.innerHTML =
-        '<div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">رقم التذكرة المرجعي:</span><strong class="ltr text-sky-700 font-black">' + booking.ref + '</strong></div>' +
+        '<div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">رقم التذكرة المرجعي:</span><strong class="ltr text-teal-700 font-bold">' + booking.ref + '</strong></div>' +
         '<div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">اسم المراجع:</span><strong>' + booking.patient + '</strong></div>' +
         '<div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">رقم الجوال:</span><strong class="ltr">' + booking.phone + '</strong></div>' +
         '<div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">الطبيب والعيادة:</span><strong>' + booking.doctor + '</strong></div>' +
         '<div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">التاريخ والوقت:</span><strong>' + booking.date + ' — ' + booking.time + '</strong></div>' +
         '<div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">نوع الزيارة:</span><strong>' + booking.type + '</strong></div>' +
-        '<div class="flex justify-between py-1.5"><span class="text-slate-500">حالة الحجز:</span><span class="bg-emerald-100 text-emerald-800 text-xs font-black px-2.5 py-0.5 rounded-full">' + booking.status + '</span></div>';
+        '<div class="flex justify-between py-1.5"><span class="text-slate-500">حالة الحجز:</span><span class="bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-0.5 rounded-full">' + booking.status + '</span></div>';
       openModal("ticketModal");
     }
 
@@ -1673,17 +1707,17 @@
       container.innerHTML = list.map(function (b) {
         const badgeColor = b.status === "ملغي"
           ? "bg-red-100 text-red-700"
-          : (b.status === "مكتمل" ? "bg-blue-100 text-blue-800" : "bg-emerald-100 text-emerald-800");
+          : (b.status === "مكتمل" ? "bg-sky-100 text-sky-800" : "bg-teal-100 text-teal-800");
         return (
           '<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-wrap justify-between items-center gap-3">' +
             '<div class="space-y-1">' +
               '<div class="flex items-center gap-2">' +
-                '<span class="ltr font-black text-xs bg-blue-950 text-white px-2.5 py-0.5 rounded-md">' + b.ref + '</span>' +
-                '<strong class="text-sm text-slate-900 font-extrabold">' + b.patient + '</strong>' +
-                '<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ' + badgeColor + '">' + b.status + '</span>' +
+                '<span class="ltr font-bold text-xs bg-[#0a2540] text-white px-2.5 py-0.5 rounded-md">' + b.ref + '</span>' +
+                '<strong class="text-sm text-slate-900 font-bold">' + b.patient + '</strong>' +
+                '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full ' + badgeColor + '">' + b.status + '</span>' +
               '</div>' +
               '<div class="text-xs font-bold text-slate-700">' + b.doctor + '</div>' +
-              '<div class="text-xs text-slate-500 font-semibold">التاريخ: <span class="ltr">' + b.date + '</span> | الوقت: ' + b.time + ' | ' + b.type + '</div>' +
+              '<div class="text-xs text-slate-500">التاريخ: <span class="ltr">' + b.date + '</span> | الوقت: ' + b.time + ' | ' + b.type + '</div>' +
             '</div>' +
             '<div class="flex items-center gap-2">' +
               '<button type="button" onclick="viewTicketByRef(\'' + b.ref + '\')" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg">عرض التذكرة</button>' +
@@ -1714,20 +1748,20 @@
       const grid = document.getElementById("packagesGrid");
       grid.innerHTML = state.packages.map(function (pkg) {
         const itemsHtml = pkg.items.map(function (it) {
-          return '<li class="flex items-center gap-2 text-xs text-slate-700 font-semibold"><span class="text-emerald-600 font-black">✓</span> ' + it + '</li>';
+          return '<li class="flex items-center gap-2 text-xs text-slate-700"><span class="text-teal-600 font-bold">✓</span> ' + it + '</li>';
         }).join("");
         return (
           '<div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs card-elevated flex flex-col justify-between">' +
             '<div>' +
-              '<span class="inline-block bg-sky-100 text-sky-800 text-xs font-black px-3 py-1 rounded-full mb-3">' + pkg.badge + '</span>' +
-              '<h3 class="text-lg font-black text-slate-900 mb-2">' + pkg.title + '</h3>' +
+              '<span class="inline-block bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold px-3 py-1 rounded-full mb-3">' + pkg.badge + '</span>' +
+              '<h3 class="text-lg font-bold text-slate-900 mb-2">' + pkg.title + '</h3>' +
               '<div class="flex items-baseline gap-2 mb-4 pb-3 border-b border-slate-100">' +
-                '<span class="text-2xl font-black text-blue-950">' + pkg.price + '</span>' +
-                '<span class="text-xs text-slate-400 line-through font-bold">' + pkg.oldPrice + '</span>' +
+                '<span class="text-2xl font-bold text-[#0a2540] font-display">' + pkg.price + '</span>' +
+                '<span class="text-xs text-slate-400 line-through">' + pkg.oldPrice + '</span>' +
               '</div>' +
               '<ul class="space-y-2.5 mb-6">' + itemsHtml + '</ul>' +
             '</div>' +
-            '<button type="button" onclick="bookMedicalPackage(\'' + pkg.title + '\', \'' + pkg.price + '\')" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-extrabold py-3 rounded-xl text-xs transition shadow-xs">' +
+            '<button type="button" onclick="bookMedicalPackage(\'' + pkg.title + '\', \'' + pkg.price + '\')" class="w-full bg-[#0a2540] hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-xs transition shadow-xs">' +
               'حجز الباقة الآن' +
             '</button>' +
           '</div>'
@@ -1766,14 +1800,14 @@
           '<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-wrap justify-between items-center gap-3">' +
             '<div>' +
               '<div class="flex items-center gap-2">' +
-                '<span class="ltr text-xs font-black bg-sky-100 text-sky-800 px-2 py-0.5 rounded">' + rep.id + '</span>' +
-                '<strong class="text-sm text-slate-900 font-extrabold">' + rep.title + '</strong>' +
+                '<span class="ltr text-xs font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded">' + rep.id + '</span>' +
+                '<strong class="text-sm text-slate-900 font-bold">' + rep.title + '</strong>' +
               '</div>' +
-              '<div class="text-xs text-slate-500 mt-1 font-semibold">' + rep.category + ' | الطبيب المعتمد: ' + rep.doctor + ' | التاريخ: <span class="ltr">' + rep.date + '</span></div>' +
+              '<div class="text-xs text-slate-500 mt-1">' + rep.category + ' | الطبيب المعتمد: ' + rep.doctor + ' | التاريخ: <span class="ltr">' + rep.date + '</span></div>' +
             '</div>' +
             '<div class="flex items-center gap-2">' +
-              '<span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-0.5 rounded-full">' + rep.status + '</span>' +
-              '<button type="button" onclick="viewLabReportDetails(\'' + rep.id + '\')" class="bg-blue-950 hover:bg-blue-900 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg">عرض وطباعة</button>' +
+              '<span class="bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-0.5 rounded-full">' + rep.status + '</span>' +
+              '<button type="button" onclick="viewLabReportDetails(\'' + rep.id + '\')" class="bg-[#0a2540] hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg">عرض وطباعة</button>' +
             '</div>' +
           '</div>'
         );
@@ -1782,17 +1816,17 @@
       const rxContainer = document.getElementById("prescriptionsContainer");
       rxContainer.innerHTML = state.prescriptions.map(function (rx, idx) {
         const orderBtn = rx.dispensed
-          ? '<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-lg">تم تجهيز الدواء في الصيدلية ✓</span>'
-          : '<button type="button" onclick="orderPrescriptionFromPharmacy(' + idx + ')" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">طلب صرف الدواء من الصيدلية</button>';
+          ? '<span class="text-xs font-bold bg-teal-100 text-teal-800 px-3 py-1 rounded-lg">تم تجهيز الدواء في الصيدلية ✓</span>'
+          : '<button type="button" onclick="orderPrescriptionFromPharmacy(' + idx + ')" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">طلب صرف الدواء من الصيدلية</button>';
         return (
           '<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">' +
             '<div class="flex justify-between items-center">' +
-              '<strong class="ltr text-sm text-blue-950 font-black">' + rx.drug + '</strong>' +
-              '<span class="text-xs font-extrabold bg-sky-50 text-sky-700 border border-sky-200/60 px-2.5 py-0.5 rounded-full">' + rx.duration + '</span>' +
+              '<strong class="ltr text-sm text-[#0a2540] font-bold">' + rx.drug + '</strong>' +
+              '<span class="text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200/60 px-2.5 py-0.5 rounded-full">' + rx.duration + '</span>' +
             '</div>' +
-            '<p class="text-xs font-bold text-slate-700">الجرعة: ' + rx.dose + '</p>' +
+            '<p class="text-xs font-semibold text-slate-700">الجرعة: ' + rx.dose + '</p>' +
             '<div class="flex flex-wrap justify-between items-center gap-2 pt-1">' +
-              '<span class="text-xs text-slate-500 font-semibold">بإشراف: ' + rx.doctor + '</span>' +
+              '<span class="text-xs text-slate-500">بإشراف: ' + rx.doctor + '</span>' +
               orderBtn +
             '</div>' +
           '</div>'
@@ -1815,10 +1849,10 @@
       content.innerHTML =
         '<div class="border-b border-slate-200 pb-3 mb-4 flex justify-between items-center">' +
           '<div>' +
-            '<h3 class="text-lg font-black text-slate-900">' + rep.title + '</h3>' +
-            '<p class="text-xs text-slate-500 font-semibold">رقم التقرير: <span class="ltr font-bold">' + rep.id + '</span> | تاريخ الاعتماد: <span class="ltr">' + rep.date + '</span></p>' +
+            '<h3 class="text-lg font-bold text-slate-900">' + rep.title + '</h3>' +
+            '<p class="text-xs text-slate-500">رقم التقرير: <span class="ltr font-bold">' + rep.id + '</span> | تاريخ الاعتماد: <span class="ltr">' + rep.date + '</span></p>' +
           '</div>' +
-          '<span class="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1 rounded-full">' + rep.status + '</span>' +
+          '<span class="bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full">' + rep.status + '</span>' +
         '</div>' +
         '<div class="space-y-3 text-sm">' +
           '<div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs space-y-1.5">' +
@@ -1826,13 +1860,13 @@
             '<div><strong>القسم المختص:</strong> ' + rep.category + '</div>' +
             '<div><strong>الطبيب المشرف:</strong> ' + rep.doctor + '</div>' +
           '</div>' +
-          '<div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200">' +
-            '<div class="text-xs font-black text-blue-950 mb-1">تفاصيل النتيجة والتوصية الطبية المعتمدة:</div>' +
-            '<p class="text-xs text-slate-700 leading-relaxed font-semibold">' + rep.summary + '</p>' +
+          '<div class="p-4 rounded-xl bg-teal-50/70 border border-teal-200">' +
+            '<div class="text-xs font-bold text-[#0a2540] mb-1">تفاصيل النتيجة والتوصية الطبية المعتمدة:</div>' +
+            '<p class="text-xs text-slate-700 leading-relaxed">' + rep.summary + '</p>' +
           '</div>' +
         '</div>' +
         '<div class="mt-5 flex gap-2">' +
-          '<button type="button" onclick="window.print()" class="flex-1 bg-blue-950 hover:bg-blue-900 text-white font-bold py-2.5 rounded-xl text-xs">طباعة التقرير الطبي</button>' +
+          '<button type="button" onclick="window.print()" class="flex-1 bg-[#0a2540] hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs">طباعة التقرير الطبي</button>' +
           '<button type="button" onclick="closeModal(\'labReportModal\')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs">إغلاق</button>' +
         '</div>';
       openModal("labReportModal");
@@ -1923,18 +1957,18 @@
       tbody.innerHTML = state.bookings.map(function (b) {
         const statusClass = b.status === "ملغي"
           ? "bg-red-100 text-red-700"
-          : (b.status === "مكتمل" ? "bg-blue-100 text-blue-800" : "bg-emerald-100 text-emerald-800");
+          : (b.status === "مكتمل" ? "bg-sky-100 text-sky-800" : "bg-teal-100 text-teal-800");
         return (
           '<tr class="hover:bg-slate-50">' +
-            '<td class="p-3 font-black ltr">' + b.ref + '</td>' +
+            '<td class="p-3 font-bold ltr">' + b.ref + '</td>' +
             '<td class="p-3 font-bold">' + b.patient + '</td>' +
-            '<td class="p-3 ltr font-semibold">' + b.phone + '</td>' +
-            '<td class="p-3 text-xs font-semibold">' + b.doctor + '</td>' +
-            '<td class="p-3 text-xs font-semibold"><span class="ltr">' + b.date + '</span> — ' + b.time + '</td>' +
-            '<td class="p-3"><span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ' + statusClass + '">' + b.status + '</span></td>' +
+            '<td class="p-3 ltr">' + b.phone + '</td>' +
+            '<td class="p-3 text-xs">' + b.doctor + '</td>' +
+            '<td class="p-3 text-xs"><span class="ltr">' + b.date + '</span> — ' + b.time + '</td>' +
+            '<td class="p-3"><span class="text-xs font-bold px-2.5 py-0.5 rounded-full ' + statusClass + '">' + b.status + '</span></td>' +
             '<td class="p-3">' +
               '<div class="flex gap-1.5">' +
-                '<button type="button" onclick="markBookingCompleted(\'' + b.ref + '\')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg">اعتماد كمكتمل</button>' +
+                '<button type="button" onclick="markBookingCompleted(\'' + b.ref + '\')" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg">اعتماد كمكتمل</button>' +
                 '<button type="button" onclick="cancelBookingByRef(\'' + b.ref + '\')" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold px-2.5 py-1 rounded-lg">إلغاء</button>' +
               '</div>' +
             '</td>' +
