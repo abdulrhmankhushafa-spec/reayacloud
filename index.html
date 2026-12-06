@@ -168,27 +168,31 @@
 
       <!-- Navigation Links (Role-Aware) -->
       <nav class="flex flex-wrap items-center gap-1.5" id="mainNav">
-        <button type="button" data-view="home" onclick="switchView('home')" class="nav-link nav-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" data-view="home" onclick="switchView('home')" class="nav-link nav-active px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           الرئيسية
         </button>
-        <button type="button" data-view="doctors" onclick="switchView('doctors')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" data-view="doctors" onclick="switchView('doctors')" class="nav-link px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           الأطباء والاستشاريون
         </button>
-        <button type="button" data-view="booking" onclick="switchView('booking')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5">
+        <button type="button" data-view="booking" onclick="switchView('booking')" class="nav-link px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5">
           حجز موعد
           <span id="navAppointmentsBadge" class="bg-teal-100 text-teal-800 text-xs px-2 py-0.5 rounded-full font-bold">3</span>
         </button>
-        <button type="button" data-view="packages" onclick="switchView('packages')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" data-view="packages" onclick="switchView('packages')" class="nav-link px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           الفحوصات والباقات
         </button>
-        <button type="button" data-view="tools" onclick="switchView('tools')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" data-view="pharmacy" onclick="switchView('pharmacy')" class="nav-link px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition flex items-center gap-1.5">
+          الصيدلية الإلكترونية
+          <span id="navCartBadge" class="bg-sky-100 text-sky-800 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+        </button>
+        <button type="button" data-view="tools" onclick="switchView('tools')" class="nav-link px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           فحص الأعراض والحاسبة الصحية
         </button>
-        <button type="button" data-view="portal" onclick="switchView('portal')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+        <button type="button" data-view="portal" onclick="switchView('portal')" class="nav-link px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
           ملفي الصحي والنتائج
         </button>
         <!-- Strictly hidden from patients! Only visible when logged in as Doctor or Admin -->
-        <button type="button" id="navStaffTab" data-view="admin" onclick="switchView('admin')" class="nav-link hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-amber-900 bg-amber-100/90 hover:bg-amber-200 border border-amber-300 transition">
+        <button type="button" id="navStaffTab" data-view="admin" onclick="switchView('admin')" class="nav-link hidden px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-amber-900 bg-amber-100/90 hover:bg-amber-200 border border-amber-300 transition">
           لوحة الإدارة والكادر الطبي
         </button>
       </nav>
@@ -564,105 +568,188 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 5: SMART SYMPTOM & HEALTH CALCULATOR TOOLS ==================== -->
-    <section id="view-tools" class="view-section hidden py-8 px-4">
+    <!-- ==================== VIEW 5: E-PHARMACY & MEDICATION CATALOG ==================== -->
+    <section id="view-pharmacy" class="view-section hidden py-8 px-4">
       <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-        <!-- Smart Symptom to Clinic Recommender -->
-        <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
-          <div class="border-b border-slate-100 pb-3">
-            <span class="text-teal-600 font-bold text-xs">التوجيه الطبي الذكي</span>
-            <h2 class="text-xl font-bold text-slate-900 mt-0.5">موجه العيادات وفحص الأعراض الأولي</h2>
-            <p class="text-xs text-slate-500">حدد العرض الرئيسي الذي تشعر به ليرشدك النظام إلى العيادة التخصصية والطبيب المناسب</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="symptomButtonsGrid">
-            <button type="button" onclick="recommendClinicBySymptom('chest')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
-              <div class="font-bold text-sm text-slate-900">ألم في الصدر أو خفقان</div>
-              <div class="text-xs text-slate-500 mt-0.5">ضيق تنفس أو ارتفاع ضغط الدم</div>
-            </button>
-            <button type="button" onclick="recommendClinicBySymptom('stomach')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
-              <div class="font-bold text-sm text-slate-900">آلام المعدة أو القولون</div>
-              <div class="text-xs text-slate-500 mt-0.5">حموضة أو اضطراب السكر والغدد</div>
-            </button>
-            <button type="button" onclick="recommendClinicBySymptom('bones')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
-              <div class="font-bold text-sm text-slate-900">آلام المفاصل أو العمود الفقري</div>
-              <div class="text-xs text-slate-500 mt-0.5">خشونة الركبة أو إصابات الحركة</div>
-            </button>
-            <button type="button" onclick="recommendClinicBySymptom('child')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
-              <div class="font-bold text-sm text-slate-900">حمى أو سعال لدى طفل</div>
-              <div class="text-xs text-slate-500 mt-0.5">متابعة النمو أو تطعيمات الأطفال</div>
-            </button>
-            <button type="button" onclick="recommendClinicBySymptom('eyes')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
-              <div class="font-bold text-sm text-slate-900">ضعف الرؤية أو حساسية العين</div>
-              <div class="text-xs text-slate-500 mt-0.5">فحص النظر والشبكية وقاع العين</div>
-            </button>
-            <button type="button" onclick="recommendClinicBySymptom('skin')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
-              <div class="font-bold text-sm text-slate-900">حساسية جلدية أو عناية بالبشرة</div>
-              <div class="text-xs text-slate-500 mt-0.5">أكزيما، تصبغات، أو جلسات ليزر</div>
-            </button>
-          </div>
-
-          <div id="symptomRecommendationBox" class="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-3">
-            <div class="flex justify-between items-center">
-              <span class="text-xs font-bold text-teal-800 bg-teal-100 px-3 py-1 rounded-full">العيادة الموصى بها</span>
-              <span id="recUrgencyBadge" class="text-xs font-bold text-teal-700">توجيه فوري</span>
+        <!-- Pharmacy Catalog -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <span class="text-teal-600 font-bold text-xs">صيدلية مجمع رعاية الداخلية</span>
+              <h2 class="text-2xl font-bold text-slate-900 mt-0.5">الصيدلية الإلكترونية ودليل الأدوية</h2>
+              <p class="text-xs text-slate-500">اطلب أدويتك والمستلزمات الطبية والفيتامينات لتجهيزها للاستلام الفوري أو التوصيل</p>
             </div>
-            <h3 id="recClinicName" class="text-lg font-bold text-[#0a2540]">عيادة الباطنية والجهاز الهضمي</h3>
-            <p id="recAdviceText" class="text-xs text-slate-700 leading-relaxed">
-              اختر أحد الأعراض أعلاه ليقوم النظام بتحديد العيادة التخصصية والطبيب المناوب والفحوصات الأولية المقترحة.
-            </p>
-            <button type="button" id="recBookBtn" onclick="filterDoctorsByDepartment('الباطنية والجهاز الهضمي')" class="w-full bg-[#0a2540] hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition">
-              عرض أطباء العيادة وحجز موعد
+            <input type="text" id="pharmacySearchInput" oninput="renderPharmacyCatalog()" placeholder="ابحث عن دواء أو فيتامين..." class="border border-slate-300 rounded-xl px-4 py-2 text-sm bg-slate-50 focus:bg-white w-full sm:w-64">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="pharmacyCatalogGrid"></div>
+        </div>
+
+        <!-- Pharmacy Cart & Order Box -->
+        <div class="lg:col-span-4 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs h-fit space-y-4">
+          <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+            <h3 class="text-lg font-bold text-slate-900">سلة طلبات الصيدلية</h3>
+            <span class="bg-teal-50 text-teal-800 text-xs font-bold px-2.5 py-1 rounded-full" id="cartItemsCountLabel">0 أصناف</span>
+          </div>
+
+          <div id="pharmacyCartContainer" class="space-y-2.5 text-xs text-slate-600"></div>
+
+          <div class="pt-3 border-t border-slate-100 space-y-2">
+            <div class="flex justify-between items-center text-sm font-bold">
+              <span>إجمالي الطلب:</span>
+              <span id="pharmacyCartTotal" class="text-teal-700 font-display">0 ر.ي</span>
+            </div>
+            <div>
+              <label for="pharmacyDeliveryMode" class="block text-xs font-semibold text-slate-700 mb-1">طريقة الاستلام</label>
+              <select id="pharmacyDeliveryMode" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-slate-50">
+                <option value="استلام من شباك صيدلية المجمع">استلام سريع من شباك صيدلية المجمع</option>
+                <option value="توصيل منزلي عبر مندوب الصيدلية">توصيل منزلي عبر مندوب الصيدلية</option>
+              </select>
+            </div>
+            <button type="button" onclick="checkoutPharmacyCart()" class="w-full bg-[#0a2540] hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-xs transition">
+              اعتماد وإرسال طلب الصيدلية
             </button>
           </div>
         </div>
-
-        <!-- BMI & Vital Signs Health Calculator -->
-        <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
-          <div class="border-b border-slate-100 pb-3">
-            <span class="text-sky-600 font-bold text-xs">الفحص الذاتي للمؤشرات الحيوية</span>
-            <h2 class="text-xl font-bold text-slate-900 mt-0.5">حاسبة مؤشر كتلة الجسم (BMI) والمؤشرات الصحية</h2>
-            <p class="text-xs text-slate-500">أدخل الطول والوزن وقراءة السكر الصائم للحصول على تقييم صحي فوري</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label for="calcWeight" class="block text-xs font-semibold text-slate-700 mb-1">الوزن (كجم)</label>
-              <input type="text" id="calcWeight" value="72" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
-            </div>
-            <div>
-              <label for="calcHeight" class="block text-xs font-semibold text-slate-700 mb-1">الطول (سم)</label>
-              <input type="text" id="calcHeight" value="174" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
-            </div>
-            <div>
-              <label for="calcGlucose" class="block text-xs font-semibold text-slate-700 mb-1">السكر الصائم (mg/dL)</label>
-              <input type="text" id="calcGlucose" value="92" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="text-xs text-slate-500 font-semibold">مؤشر كتلة الجسم (BMI)</div>
-              <div class="text-2xl font-bold text-[#0a2540] mt-1 ltr font-display" id="bmiValueOutput">23.8 kg/m²</div>
-              <div class="text-xs font-bold text-teal-700 mt-1" id="bmiStatusOutput">وزن مثالي وصحي</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="text-xs text-slate-500 font-semibold">تقييم سكر الدم الصائم</div>
-              <div class="text-2xl font-bold text-sky-700 mt-1 ltr font-display" id="glucoseValueOutput">92 mg/dL</div>
-              <div class="text-xs font-bold text-teal-700 mt-1" id="glucoseStatusOutput">ضمن المعدل الطبيعي (70 - 99)</div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 text-xs text-slate-700 leading-relaxed" id="healthCalcRecommendation">
-            مؤشراتك الحيوية الحالية متوازنة؛ ننصح بإجراء الفحص الدوري الشامل كل 6 أشهر للحفاظ على لياقتك وصحتك.
-          </div>
-        </div>
-
       </div>
     </section>
 
-    <!-- ==================== VIEW 6: PATIENT PORTAL ==================== -->
+    <!-- ==================== VIEW 6: SMART SYMPTOM, VITALS & INSURANCE CALCULATOR TOOLS ==================== -->
+    <section id="view-tools" class="view-section hidden py-8 px-4">
+      <div class="max-w-7xl mx-auto space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+          <!-- Smart Symptom to Clinic Recommender -->
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-teal-600 font-bold text-xs">التوجيه الطبي الذكي</span>
+              <h2 class="text-xl font-bold text-slate-900 mt-0.5">موجه العيادات وفحص الأعراض الأولي</h2>
+              <p class="text-xs text-slate-500">حدد العرض الرئيسي الذي تشعر به ليرشدك النظام إلى العيادة التخصصية والطبيب المناسب</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="symptomButtonsGrid">
+              <button type="button" onclick="recommendClinicBySymptom('chest')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+                <div class="font-bold text-sm text-slate-900">ألم في الصدر أو خفقان</div>
+                <div class="text-xs text-slate-500 mt-0.5">ضيق تنفس أو ارتفاع ضغط الدم</div>
+              </button>
+              <button type="button" onclick="recommendClinicBySymptom('stomach')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+                <div class="font-bold text-sm text-slate-900">آلام المعدة أو القولون</div>
+                <div class="text-xs text-slate-500 mt-0.5">حموضة أو اضطراب السكر والغدد</div>
+              </button>
+              <button type="button" onclick="recommendClinicBySymptom('bones')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+                <div class="font-bold text-sm text-slate-900">آلام المفاصل أو العمود الفقري</div>
+                <div class="text-xs text-slate-500 mt-0.5">خشونة الركبة أو إصابات الحركة</div>
+              </button>
+              <button type="button" onclick="recommendClinicBySymptom('child')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+                <div class="font-bold text-sm text-slate-900">حمى أو سعال لدى طفل</div>
+                <div class="text-xs text-slate-500 mt-0.5">متابعة النمو أو تطعيمات الأطفال</div>
+              </button>
+              <button type="button" onclick="recommendClinicBySymptom('eyes')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+                <div class="font-bold text-sm text-slate-900">ضعف الرؤية أو حساسية العين</div>
+                <div class="text-xs text-slate-500 mt-0.5">فحص النظر والشبكية وقاع العين</div>
+              </button>
+              <button type="button" onclick="recommendClinicBySymptom('skin')" class="p-3.5 rounded-xl border border-slate-200 hover:border-teal-500 bg-slate-50 hover:bg-teal-50/50 text-right transition">
+                <div class="font-bold text-sm text-slate-900">حساسية جلدية أو عناية بالبشرة</div>
+                <div class="text-xs text-slate-500 mt-0.5">أكزيما، تصبغات، أو جلسات ليزر</div>
+              </button>
+            </div>
+
+            <div id="symptomRecommendationBox" class="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-teal-800 bg-teal-100 px-3 py-1 rounded-full">العيادة الموصى بها</span>
+                <span id="recUrgencyBadge" class="text-xs font-bold text-teal-700">توجيه فوري</span>
+              </div>
+              <h3 id="recClinicName" class="text-lg font-bold text-[#0a2540]">عيادة الباطنية والجهاز الهضمي</h3>
+              <p id="recAdviceText" class="text-xs text-slate-700 leading-relaxed">
+                اختر أحد الأعراض أعلاه ليقوم النظام بتحديد العيادة التخصصية والطبيب المناوب والفحوصات الأولية المقترحة.
+              </p>
+              <button type="button" id="recBookBtn" onclick="filterDoctorsByDepartment('الباطنية والجهاز الهضمي')" class="w-full bg-[#0a2540] hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition">
+                عرض أطباء العيادة وحجز موعد
+              </button>
+            </div>
+          </div>
+
+          <!-- BMI & Vital Signs Health Calculator -->
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-sky-600 font-bold text-xs">الفحص الذاتي للمؤشرات الحيوية</span>
+              <h2 class="text-xl font-bold text-slate-900 mt-0.5">حاسبة مؤشر كتلة الجسم (BMI) والمؤشرات الصحية</h2>
+              <p class="text-xs text-slate-500">أدخل الطول والوزن وقراءة السكر الصائم للحصول على تقييم صحي فوري</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="calcWeight" class="block text-xs font-semibold text-slate-700 mb-1">الوزن (كجم)</label>
+                <input type="text" id="calcWeight" value="72" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
+              </div>
+              <div>
+                <label for="calcHeight" class="block text-xs font-semibold text-slate-700 mb-1">الطول (سم)</label>
+                <input type="text" id="calcHeight" value="174" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
+              </div>
+              <div>
+                <label for="calcGlucose" class="block text-xs font-semibold text-slate-700 mb-1">السكر الصائم (mg/dL)</label>
+                <input type="text" id="calcGlucose" value="92" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-xs text-slate-500 font-semibold">مؤشر كتلة الجسم (BMI)</div>
+                <div class="text-2xl font-bold text-[#0a2540] mt-1 ltr font-display" id="bmiValueOutput">23.8 kg/m²</div>
+                <div class="text-xs font-bold text-teal-700 mt-1" id="bmiStatusOutput">وزن مثالي وصحي</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-xs text-slate-500 font-semibold">تقييم سكر الدم الصائم</div>
+                <div class="text-2xl font-bold text-sky-700 mt-1 ltr font-display" id="glucoseValueOutput">92 mg/dL</div>
+                <div class="text-xs font-bold text-teal-700 mt-1" id="glucoseStatusOutput">ضمن المعدل الطبيعي (70 - 99)</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 text-xs text-slate-700 leading-relaxed" id="healthCalcRecommendation">
+              مؤشراتك الحيوية الحالية متوازنة؛ ننصح بإجراء الفحص الدوري الشامل كل 6 أشهر للحفاظ على لياقتك وصحتك.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Health Insurance Coverage & Cost Calculator -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
+          <div class="border-b border-slate-100 pb-3 mb-4">
+            <span class="text-amber-600 font-bold text-xs">حاسبة التأمين الصحي والرسوم</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-0.5">حاسبة تغطية التأمين الطبي وصافي المبلغ المستحق</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div>
+              <label for="insServiceSelect" class="block text-xs font-semibold text-slate-700 mb-1">الخدمة الطبية</label>
+              <select id="insServiceSelect" onchange="calculateInsuranceCost()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50">
+                <option value="5000">كشفية طبيب استشاري (5,000 ر.ي)</option>
+                <option value="14500">باقة الفحص الطبي الشامل (14,500 ر.ي)</option>
+                <option value="16000">باقة اطمئنان القلب والشرايين (16,000 ر.ي)</option>
+                <option value="8000">فحص أشعة تشخيصية وسونار (8,000 ر.ي)</option>
+              </select>
+            </div>
+            <div>
+              <label for="insPlanSelect" class="block text-xs font-semibold text-slate-700 mb-1">فئة التأمين الصحي</label>
+              <select id="insPlanSelect" onchange="calculateInsuranceCost()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-slate-50">
+                <option value="0.80">تأمين الشركات والبنوك المعتمدة (تغطية 80%)</option>
+                <option value="0.90">التأمين الطبي الذهبي الشامل (تغطية 90%)</option>
+                <option value="0.70">تأمين النقابات والجامعات (تغطية 70%)</option>
+                <option value="0">بدون بطاقة تأمين (دفع نقدي مباشر 0%)</option>
+              </select>
+            </div>
+            <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 flex justify-between items-center">
+              <div>
+                <div class="text-xs text-slate-500">صافي ما يدفعه المراجع:</div>
+                <div class="text-xl font-bold text-[#0a2540] font-display" id="insNetPayOutput">1,000 ر.ي</div>
+              </div>
+              <span class="bg-teal-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg" id="insSavedBadge">وفر 4,000 ر.ي</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: PATIENT PORTAL ==================== -->
     <section id="view-portal" class="view-section hidden py-8 px-4">
       <div class="max-w-7xl mx-auto space-y-6">
 
@@ -761,7 +848,7 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 7: STAFF & ADMIN PORTAL (PROTECTED) ==================== -->
+    <!-- ==================== VIEW 8: STAFF & ADMIN PORTAL (PROTECTED) ==================== -->
     <section id="view-admin" class="view-section hidden py-8 px-4">
       <div class="max-w-7xl mx-auto space-y-6">
 
@@ -846,6 +933,40 @@
     </section>
 
   </main>
+
+  <!-- ==================== FLOATING SMART MEDICAL ASSISTANT ==================== -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <button type="button" onclick="toggleAssistantPanel()" class="bg-gradient-to-r from-[#0a2540] to-teal-600 hover:opacity-95 text-white font-bold px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-xs sm:text-sm border border-white/20">
+      <span class="w-2.5 h-2.5 rounded-full bg-teal-300 animate-pulse"></span>
+      <span>مساعد رعاية الذكي</span>
+    </button>
+
+    <div id="assistantPanel" class="hidden mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0a2540] text-white px-4 py-3 flex justify-between items-center">
+        <div>
+          <div class="font-bold text-sm">المساعد الطبي التفاعلي</div>
+          <div class="text-[11px] text-teal-300">إرشاد فوري للعيادات والمواعيد والخدمات</div>
+        </div>
+        <button type="button" onclick="toggleAssistantPanel()" class="text-slate-300 hover:text-white font-bold text-sm">✕</button>
+      </div>
+      <div id="assistantMessagesBox" class="p-4 h-60 overflow-y-auto space-y-2.5 bg-slate-50 text-xs">
+        <div class="bg-white p-3 rounded-xl border border-slate-200 text-slate-700 leading-relaxed">
+          أهلاً بك في مجمع رعاية الطبي التخصصي! اختر أحد الاستفسارات السريعة أدناه أو اكتب سؤالك لأرشدك فوراً:
+        </div>
+      </div>
+      <div class="p-3 bg-white border-t border-slate-200 space-y-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="askAssistantQuick('كيف أحجز موعداً؟')" class="bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-bold px-2.5 py-1 rounded-lg">كيف أحجز موعداً؟</button>
+          <button type="button" onclick="askAssistantQuick('أوقات الدوام والطوارئ')" class="bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-bold px-2.5 py-1 rounded-lg">أوقات الدوام والطوارئ</button>
+          <button type="button" onclick="askAssistantQuick('أسعار الكشفيات والباقات')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-1 rounded-lg">أسعار الكشفيات والباقات</button>
+        </div>
+        <form onsubmit="submitAssistantQuestion(event)" class="flex gap-1.5">
+          <input type="text" id="assistantInput" placeholder="اكتب استفسارك الطبي هنا..." class="flex-1 border border-slate-300 rounded-xl px-3 py-1.5 text-xs">
+          <button type="submit" class="bg-teal-600 text-white font-bold px-3 py-1.5 rounded-xl text-xs">إرسال</button>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== MODALS ==================== -->
 
@@ -1101,6 +1222,15 @@
     const initialData = {
       currentRole: "patient",
       currentUserName: "عبدالرحمن نبيل خشافة",
+      pharmacyCatalog: [
+        { id: "MED-1", name: "Vitamin D3 5000 IU", category: "فيتامينات ومكملات", price: 3200, desc: "لتعزيز صحة العظام والمناعة - 30 كبسولة" },
+        { id: "MED-2", name: "Omega-3 Fish Oil 1000mg", category: "صحة القلب والشرايين", price: 4500, desc: "لدعم صحة القلب وتقليل الكوليسترول - 60 كبسولة" },
+        { id: "MED-3", name: "Pantoprazole 40mg", category: "الجهاز الهضمي", price: 2400, desc: "لعلاج حموضة المعدة وارتجاع المريء - 28 قرصاً" },
+        { id: "MED-4", name: "Paracetamol 500mg Advance", category: "مسكنات وخافض حرارة", price: 900, desc: "مسكن سريع للصداع والآلام وخافض للحرارة" },
+        { id: "MED-5", name: "جهاز قياس السكر الرقمي + 50 شريط", category: "أجهزة طبية منزلية", price: 9500, desc: "جهاز قياس سكر الدم الدقيق مع أشرطة الفحص" },
+        { id: "MED-6", name: "حقيبة الإسعافات الأولية المتكاملة", category: "مستلزمات طبية", price: 5800, desc: "تضم الشاش المعقم، المطهرات، وميزان الحرارة الرقمي" }
+      ],
+      pharmacyCart: [],
       departments: [
         { name: "القلب والأوعية الدموية", desc: "تخطيط القلب، الإيكو، القسطرة التشخيصية، ومتابعة ضغط الدم والشرايين", count: "4 استشاريين", wait: "8 دقائق", floor: "الطابق 2", color: "bg-rose-50 text-rose-600 border-rose-200" },
         { name: "طب الأطفال وحديثي الولادة", desc: "متابعة النمو والتغذية، التطعيمات، وعلاج أمراض وحساسية الأطفال", count: "5 أطباء", wait: "5 دقائق", floor: "الطابق 1", color: "bg-sky-50 text-sky-600 border-sky-200" },
@@ -1360,10 +1490,12 @@
 
     function loadState() {
       try {
-        const saved = localStorage.getItem("reaya_medical_portal_v5");
+        const saved = localStorage.getItem("reaya_medical_portal_v6");
         if (saved) {
           const parsed = JSON.parse(saved);
           if (!parsed.currentRole) parsed.currentRole = "patient";
+          if (!parsed.pharmacyCatalog) parsed.pharmacyCatalog = initialData.pharmacyCatalog;
+          if (!parsed.pharmacyCart) parsed.pharmacyCart = [];
           return parsed;
         }
       } catch (e) {}
@@ -1372,7 +1504,7 @@
 
     function saveState() {
       try {
-        localStorage.setItem("reaya_medical_portal_v5", JSON.stringify(state));
+        localStorage.setItem("reaya_medical_portal_v6", JSON.stringify(state));
       } catch (e) {}
     }
 
@@ -1532,6 +1664,137 @@
       else if (g >= 100 && g <= 125) gLabel = "مرحلة ما قبل السكري (ينصح بفحص التراكمي HbA1c)";
       else if (g > 125) gLabel = "مرتفع (ينصح بمراجعة استشاري الباطنية والغدد)";
       document.getElementById("glucoseStatusOutput").textContent = gLabel;
+    }
+
+    function calculateInsuranceCost() {
+      const baseCost = parseFloat(document.getElementById("insServiceSelect").value) || 5000;
+      const coverage = parseFloat(document.getElementById("insPlanSelect").value) || 0;
+      const saved = Math.round(baseCost * coverage);
+      const net = baseCost - saved;
+      document.getElementById("insNetPayOutput").textContent = net.toLocaleString() + " ر.ي";
+      document.getElementById("insSavedBadge").textContent = "خصم التأمين: " + saved.toLocaleString() + " ر.ي";
+    }
+
+    function renderPharmacyCatalog() {
+      const q = (document.getElementById("pharmacySearchInput").value || "").trim().toLowerCase();
+      const grid = document.getElementById("pharmacyCatalogGrid");
+      const items = (state.pharmacyCatalog || initialData.pharmacyCatalog).filter(function (item) {
+        return !q || item.name.toLowerCase().indexOf(q) !== -1 || item.category.toLowerCase().indexOf(q) !== -1;
+      });
+      grid.innerHTML = items.map(function (item) {
+        return (
+          '<div class="bg-white rounded-2xl p-5 border border-slate-200 card-elevated flex flex-col justify-between">' +
+            '<div>' +
+              '<div class="flex justify-between items-center mb-2">' +
+                '<span class="text-[11px] font-bold bg-teal-50 text-teal-700 px-2.5 py-0.5 rounded-full">' + item.category + '</span>' +
+                '<span class="text-xs font-bold text-emerald-600">متوفر</span>' +
+              '</div>' +
+              '<h4 class="font-bold text-slate-900 text-base mb-1 ltr">' + item.name + '</h4>' +
+              '<p class="text-xs text-slate-500 mb-4">' + item.desc + '</p>' +
+            '</div>' +
+            '<div class="flex justify-between items-center pt-3 border-t border-slate-100">' +
+              '<strong class="text-teal-700 font-display text-sm">' + item.price.toLocaleString() + ' ر.ي</strong>' +
+              '<button type="button" onclick="addToPharmacyCart(\'' + item.id + '\')" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">+ إضافة للسلة</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function addToPharmacyCart(medId) {
+      const catalog = state.pharmacyCatalog || initialData.pharmacyCatalog;
+      const found = catalog.find(function (m) { return m.id === medId; });
+      if (!found) return;
+      state.pharmacyCart.push(found);
+      saveState();
+      renderPharmacyCart();
+      updateCounters();
+      showToast("تمت إضافة (" + found.name + ") إلى سلة الصيدلية.");
+    }
+
+    function removeFromPharmacyCart(idx) {
+      state.pharmacyCart.splice(idx, 1);
+      saveState();
+      renderPharmacyCart();
+      updateCounters();
+    }
+
+    function renderPharmacyCart() {
+      const container = document.getElementById("pharmacyCartContainer");
+      const countLabel = document.getElementById("cartItemsCountLabel");
+      const totalLabel = document.getElementById("pharmacyCartTotal");
+      const cart = state.pharmacyCart || [];
+      countLabel.textContent = cart.length + " أصناف";
+
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="p-4 text-center bg-slate-50 rounded-xl text-slate-400">السلة فارغة حالياً؛ اختر الأدوية من القائمة.</div>';
+        totalLabel.textContent = "0 ر.ي";
+        return;
+      }
+
+      let sum = 0;
+      container.innerHTML = cart.map(function (item, idx) {
+        sum += item.price;
+        return (
+          '<div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 border border-slate-200">' +
+            '<div>' +
+              '<div class="font-bold text-slate-800 ltr">' + item.name + '</div>' +
+              '<div class="text-[11px] text-teal-700 font-bold">' + item.price.toLocaleString() + ' ر.ي</div>' +
+            '</div>' +
+            '<button type="button" onclick="removeFromPharmacyCart(' + idx + ')" class="text-rose-600 font-bold px-2">✕</button>' +
+          '</div>'
+        );
+      }).join("");
+      totalLabel.textContent = sum.toLocaleString() + " ر.ي";
+    }
+
+    function checkoutPharmacyCart() {
+      if (!state.pharmacyCart || state.pharmacyCart.length === 0) {
+        showToast("أضف دواءً واحداً على الأقل إلى سلة الصيدلية أولاً.");
+        return;
+      }
+      const mode = document.getElementById("pharmacyDeliveryMode").value;
+      const orderRef = "PH-" + Math.floor(100 + Math.random() * 899);
+      state.pharmacyCart = [];
+      saveState();
+      renderPharmacyCart();
+      updateCounters();
+      showToast("تم اعتماد طلب الصيدلية رقم (" + orderRef + ") — " + mode);
+    }
+
+    function toggleAssistantPanel() {
+      const panel = document.getElementById("assistantPanel");
+      panel.classList.toggle("hidden");
+    }
+
+    function askAssistantQuick(qText) {
+      document.getElementById("assistantInput").value = qText;
+      respondAssistant(qText);
+    }
+
+    function submitAssistantQuestion(e) {
+      e.preventDefault();
+      const input = document.getElementById("assistantInput");
+      const q = input.value.trim();
+      if (!q) return;
+      respondAssistant(q);
+      input.value = "";
+    }
+
+    function respondAssistant(q) {
+      const box = document.getElementById("assistantMessagesBox");
+      let reply = "يمكنك حجز موعد مباشر من تبويب (حجز موعد) أو استخدام (موجه العيادات الذكي) لتحديد الطبيب المناسب لأعراضك.";
+      if (q.indexOf("حجز") !== -1 || q.indexOf("موعد") !== -1) {
+        reply = "لحجز موعد فوري: اضغط على تبويب (حجز موعد)، اختر الطبيب والفترة الصباحية أو المسائية، وستصدر لك تذكرة إلكترونية برقم مرجعي للطباعة.";
+      } else if (q.indexOf("دوام") !== -1 || q.indexOf("طوارئ") !== -1) {
+        reply = "يعمل قسم الطوارئ والمختبر والأشعة على مدار 24 ساعة طوال الأسبوع، بينما تعمل العيادات التخصصية من السبت للخميس (8 صباحاً - 10 مساءً).";
+      } else if (q.indexOf("سعر") !== -1 || q.indexOf("أسعار") !== -1 || q.indexOf("باقات") !== -1) {
+        reply = "تتراوح رسوم كشفيات الأطباء الاستشاريين بين 4,000 و5,500 ر.ي، وتبدأ باقات الفحص الطبي الشامل من 8,500 ر.ي مع تغطية للتأمين الصحي تصل إلى 90%.";
+      }
+      box.innerHTML +=
+        '<div class="bg-teal-600 text-white p-2.5 rounded-xl mr-6 text-right font-semibold">' + q + '</div>' +
+        '<div class="bg-white p-3 rounded-xl border border-slate-200 text-slate-700 leading-relaxed">' + reply + '</div>';
+      box.scrollTop = box.scrollHeight;
     }
 
     function toggleFaq(num) {
@@ -2180,6 +2443,8 @@
 
     function updateCounters() {
       document.getElementById("navAppointmentsBadge").textContent = state.bookings.length;
+      const cartLen = (state.pharmacyCart || []).length;
+      document.getElementById("navCartBadge").textContent = cartLen;
     }
 
     window.addEventListener("DOMContentLoaded", function () {
@@ -2190,9 +2455,12 @@
       renderDoctorsDirectory();
       renderBookingsList();
       renderPackages();
+      renderPharmacyCatalog();
+      renderPharmacyCart();
       renderPortal();
       renderAdminDashboard();
       calculateHealthMetrics();
+      calculateInsuranceCost();
       updateCounters();
     });
   </script>
