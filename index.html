@@ -18,20 +18,22 @@
       }
     }
     .hero-surface {
-      background: radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.25) 0%, transparent 45%),
-                  linear-gradient(135deg, #0b192c 0%, #1e3a8a 55%, #0369a1 100%);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.28) 0%, transparent 40%),
+        radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.18) 0%, transparent 40%),
+        linear-gradient(135deg, #071120 0%, #172554 50%, #0369a1 100%);
     }
     .card-elevated {
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .card-elevated:hover {
       transform: translateY(-4px);
-      box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.13);
     }
     .nav-active {
-      background-color: #0284c7;
+      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
       color: #ffffff !important;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
     }
     .time-slot.selected {
       background-color: #0284c7;
@@ -68,7 +70,7 @@
   <div class="bg-slate-950 text-slate-300 text-xs py-2.5 px-4 border-b border-slate-800">
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
       <div class="flex flex-wrap items-center gap-4">
-        <span class="inline-flex items-center gap-2 font-semibold text-emerald-400">
+        <span class="inline-flex items-center gap-2 font-bold text-emerald-400">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
           قسم الطوارئ والاستقبال يعمل 24 ساعة
         </span>
@@ -78,8 +80,11 @@
         <span class="hidden lg:inline">العيادات التخصصية: السبت - الخميس (8:00 ص - 10:00 م)</span>
       </div>
 
-      <!-- User Session & Role Status -->
-      <div class="flex items-center gap-2">
+      <!-- User Session, Emergency & Role Status -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="openEmergencyModal()" class="bg-rose-600 hover:bg-rose-500 text-white px-3 py-1 rounded-lg font-extrabold transition shadow-xs flex items-center gap-1">
+          <span>!</span> طلب إسعاف وطوارئ
+        </button>
         <span id="roleBadgeTop" class="bg-slate-800 text-sky-300 border border-slate-700 px-2.5 py-0.5 rounded-full font-bold text-[11px]">
           حساب مراجع (مريض)
         </span>
@@ -97,7 +102,6 @@
       <div class="flex items-center gap-3.5 cursor-pointer" onclick="switchView('home')">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-950 via-blue-800 to-sky-500 flex items-center justify-center text-white shadow-md">
           <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" class="hidden"/>
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
           </svg>
         </div>
@@ -125,10 +129,13 @@
         <button type="button" data-view="packages" onclick="switchView('packages')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
           الفحوصات والباقات
         </button>
+        <button type="button" data-view="tools" onclick="switchView('tools')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
+          فحص الأعراض والحاسبة الصحية
+        </button>
         <button type="button" data-view="portal" onclick="switchView('portal')" class="nav-link px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition">
           ملفي الصحي والنتائج
         </button>
-        <!-- Hidden from patients! Only visible when logged in as Doctor or Admin -->
+        <!-- Strictly hidden from patients! Only visible when logged in as Doctor or Admin -->
         <button type="button" id="navStaffTab" data-view="admin" onclick="switchView('admin')" class="nav-link hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-amber-900 bg-amber-100/80 hover:bg-amber-200 border border-amber-300 transition">
           لوحة الإدارة والكادر الطبي
         </button>
@@ -153,7 +160,7 @@
               صحتك أولويتنا.. <span class="text-sky-300">احجز موعدك الطبي واستعرض نتائج فحوصاتك بكل سهولة</span>
             </h2>
             <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl font-medium">
-              يقدم مجمع رعاية الطبي التخصصي خدمات تشخيصية وعلاجية متكاملة في أكثر من 25 عيادة تخصصية، مع مختبر تحاليل متطور ومركز أشعة رقمي يرتبط مباشرة بملفك الصحي الإلكتروني.
+              يقدم مجمع رعاية الطبي التخصصي خدمات تشخيصية وعلاجية متكاملة في أكثر من 25 عيادة تخصصية، مع مختبر تحاليل متطور ومركز أشعة رقمي وصيدلية ذكية ترتبط مباشرة بملفك الصحي الإلكتروني.
             </p>
             <div class="flex flex-wrap gap-3 pt-2">
               <button type="button" onclick="switchView('booking')" class="bg-sky-500 hover:bg-sky-400 text-white font-black px-6 py-3.5 rounded-xl shadow-lg transition">
@@ -164,6 +171,9 @@
               </button>
               <button type="button" onclick="switchView('portal')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3.5 rounded-xl shadow-md transition">
                 ملفي الصحي ونتائج المختبر
+              </button>
+              <button type="button" onclick="switchView('tools')" class="bg-white/10 hover:bg-white/20 border border-sky-300/40 text-sky-200 font-bold px-4 py-3.5 rounded-xl transition text-sm">
+                موجه العيادات الذكي
               </button>
             </div>
 
@@ -222,8 +232,8 @@
         </div>
       </div>
 
-      <!-- Statistics Bar -->
-      <div class="max-w-7xl mx-auto px-4 -mt-7 relative z-10">
+      <!-- Statistics & Live Queue Lookup Bar -->
+      <div class="max-w-7xl mx-auto px-4 -mt-7 relative z-10 space-y-4">
         <div class="bg-white rounded-2xl shadow-lg border border-slate-200/90 p-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div class="border-l border-slate-100 last:border-none">
             <div class="text-2xl sm:text-3xl font-black text-blue-950">+25</div>
@@ -242,10 +252,26 @@
             <div class="text-xs sm:text-sm text-slate-600 font-bold mt-1">طوارئ ومختبر وأشعة</div>
           </div>
         </div>
+
+        <!-- Live Appointment Ticket & Queue Tracker -->
+        <div class="bg-gradient-to-l from-sky-50 via-white to-blue-50 rounded-2xl p-5 border border-sky-200/80 shadow-xs flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <span class="bg-sky-600 text-white text-[11px] font-black px-2.5 py-0.5 rounded-md">خدمة الاستعلام السريع</span>
+            <h3 class="text-base sm:text-lg font-black text-slate-900 mt-1">تتبع حالة تذكرة موعدك ورقم الدور في العيادة</h3>
+            <p class="text-xs text-slate-600 font-semibold">أدخل رقم التذكرة (مثل <span class="ltr font-bold text-sky-700">RY-8041</span>) أو رقم جوالك لعرض حالة موعدك فوراً</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <input type="text" id="homeTicketLookupInput" value="RY-8041" placeholder="رقم التذكرة مثل RY-8041" class="border border-slate-300 rounded-xl px-3.5 py-2 text-sm bg-white w-full sm:w-56 font-bold">
+            <button type="button" onclick="lookupTicketStatus()" class="bg-blue-950 hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-xl transition">
+              استعلام عن الموعد
+            </button>
+          </div>
+          <div id="homeTicketLookupResult" class="hidden w-full bg-white p-3.5 rounded-xl border border-emerald-200 text-xs sm:text-sm flex flex-wrap justify-between items-center gap-2"></div>
+        </div>
       </div>
 
       <!-- Medical Departments Grid -->
-      <div class="max-w-7xl mx-auto px-4 py-14">
+      <div class="max-w-7xl mx-auto px-4 py-12">
         <div class="flex flex-wrap justify-between items-end gap-4 mb-8">
           <div>
             <span class="text-sky-600 font-black text-xs sm:text-sm uppercase tracking-wider">مراكز التميز الطبي</span>
@@ -479,7 +505,105 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 5: PATIENT PORTAL (READ-ONLY FOR PATIENTS) ==================== -->
+    <!-- ==================== VIEW 5: SMART SYMPTOM & HEALTH CALCULATOR TOOLS ==================== -->
+    <section id="view-tools" class="view-section hidden py-8 px-4">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Smart Symptom to Clinic Recommender -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-sky-600 font-black text-xs">التوجيه الطبي الذكي</span>
+            <h2 class="text-xl font-black text-slate-900 mt-0.5">موجه العيادات وفحص الأعراض الأولي</h2>
+            <p class="text-xs text-slate-500 font-semibold">حدد العرض الرئيسي الذي تشعر به ليرشدك النظام إلى العيادة التخصصية والطبيب المناسب</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="symptomButtonsGrid">
+            <button type="button" onclick="recommendClinicBySymptom('chest')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
+              <div class="font-extrabold text-sm text-slate-900">ألم في الصدر أو خفقان</div>
+              <div class="text-xs text-slate-500 mt-0.5">ضيق تنفس أو ارتفاع ضغط الدم</div>
+            </button>
+            <button type="button" onclick="recommendClinicBySymptom('stomach')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
+              <div class="font-extrabold text-sm text-slate-900">آلام المعدة أو القولون</div>
+              <div class="text-xs text-slate-500 mt-0.5">حموضة أو اضطراب السكر والغدد</div>
+            </button>
+            <button type="button" onclick="recommendClinicBySymptom('bones')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
+              <div class="font-extrabold text-sm text-slate-900">آلام المفاصل أو العمود الفقري</div>
+              <div class="text-xs text-slate-500 mt-0.5">خشونة الركبة أو إصابات الحركة</div>
+            </button>
+            <button type="button" onclick="recommendClinicBySymptom('child')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
+              <div class="font-extrabold text-sm text-slate-900">حمى أو سعال لدى طفل</div>
+              <div class="text-xs text-slate-500 mt-0.5">متابعة النمو أو تطعيمات الأطفال</div>
+            </button>
+            <button type="button" onclick="recommendClinicBySymptom('eyes')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
+              <div class="font-extrabold text-sm text-slate-900">ضعف الرؤية أو حساسية العين</div>
+              <div class="text-xs text-slate-500 mt-0.5">فحص النظر والشبكية وقاع العين</div>
+            </button>
+            <button type="button" onclick="recommendClinicBySymptom('skin')" class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-500 bg-slate-50 hover:bg-sky-50 text-right transition">
+              <div class="font-extrabold text-sm text-slate-900">حساسية جلدية أو عناية بالبشرة</div>
+              <div class="text-xs text-slate-500 mt-0.5">أكزيما، تصبغات، أو جلسات ليزر</div>
+            </button>
+          </div>
+
+          <div id="symptomRecommendationBox" class="p-5 rounded-2xl bg-sky-50/80 border border-sky-200 space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-black text-sky-800 bg-sky-100 px-3 py-1 rounded-full">العيادة الموصى بها</span>
+              <span id="recUrgencyBadge" class="text-xs font-bold text-emerald-700">توجيه فوري</span>
+            </div>
+            <h3 id="recClinicName" class="text-lg font-black text-blue-950">عيادة الباطنية والجهاز الهضمي</h3>
+            <p id="recAdviceText" class="text-xs text-slate-700 leading-relaxed font-semibold">
+              اختر أحد الأعراض أعلاه ليقوم النظام بتحديد العيادة التخصصية والطبيب المناوب والفحوصات الأولية المقترحة.
+            </p>
+            <button type="button" id="recBookBtn" onclick="filterDoctorsByDepartment('الباطنية والجهاز الهضمي')" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-bold py-2.5 rounded-xl text-xs transition">
+              عرض أطباء العيادة وحجز موعد
+            </button>
+          </div>
+        </div>
+
+        <!-- BMI & Vital Signs Health Calculator -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-emerald-600 font-black text-xs">الفحص الذاتي للمؤشرات الحيوية</span>
+            <h2 class="text-xl font-black text-slate-900 mt-0.5">حاسبة مؤشر كتلة الجسم (BMI) والمؤشرات الصحية</h2>
+            <p class="text-xs text-slate-500 font-semibold">أدخل الطول والوزن وقراءة السكر الصائم للحصول على تقييم صحي فوري</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="calcWeight" class="block text-xs font-bold text-slate-700 mb-1">الوزن (كجم)</label>
+              <input type="text" id="calcWeight" value="72" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
+            </div>
+            <div>
+              <label for="calcHeight" class="block text-xs font-bold text-slate-700 mb-1">الطول (سم)</label>
+              <input type="text" id="calcHeight" value="174" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
+            </div>
+            <div>
+              <label for="calcGlucose" class="block text-xs font-bold text-slate-700 mb-1">السكر الصائم (mg/dL)</label>
+              <input type="text" id="calcGlucose" value="92" oninput="calculateHealthMetrics()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-slate-50">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-xs text-slate-500 font-bold">مؤشر كتلة الجسم (BMI)</div>
+              <div class="text-2xl font-black text-blue-950 mt-1 ltr" id="bmiValueOutput">23.8 kg/m²</div>
+              <div class="text-xs font-extrabold text-emerald-700 mt-1" id="bmiStatusOutput">وزن مثالي وصحي</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-xs text-slate-500 font-bold">تقييم سكر الدم الصائم</div>
+              <div class="text-2xl font-black text-sky-700 mt-1 ltr" id="glucoseValueOutput">92 mg/dL</div>
+              <div class="text-xs font-extrabold text-emerald-700 mt-1" id="glucoseStatusOutput">ضمن المعدل الطبيعي (70 - 99)</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs text-slate-700 leading-relaxed font-semibold" id="healthCalcRecommendation">
+            مؤشراتك الحيوية الحالية متوازنة؛ ننصح بإجراء الفحص الدوري الشامل كل 6 أشهر للحفاظ على لياقتك وصحتك.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: PATIENT PORTAL (READ-ONLY FOR PATIENTS + E-PHARMACY ORDER) ==================== -->
     <section id="view-portal" class="view-section hidden py-8 px-4">
       <div class="max-w-7xl mx-auto space-y-6">
 
@@ -515,7 +639,7 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Official Lab & Radiology Reports (Read-only for patient; Doctor/Admin can issue from Staff Portal) -->
+          <!-- Official Lab & Radiology Reports (Strictly Read-only for Patient) -->
           <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
             <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-3 border-b border-slate-100">
               <div>
@@ -527,12 +651,12 @@
             <div class="space-y-3" id="labReportsContainer"></div>
           </div>
 
-          <!-- Active Prescriptions -->
+          <!-- Active Prescriptions & E-Pharmacy Dispersion -->
           <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
             <div class="mb-4 pb-3 border-b border-slate-100 flex justify-between items-center">
               <div>
-                <h3 class="text-lg font-black text-slate-900">الوصفات الطبية والأدوية</h3>
-                <p class="text-xs text-slate-500 font-semibold">الأدوية الموصوفة من الطبيب المعالج مع الجرعات</p>
+                <h3 class="text-lg font-black text-slate-900">الوصفات الطبية وصيدلية المجمع</h3>
+                <p class="text-xs text-slate-500 font-semibold">الأدوية المعتمدة من طبيبك مع إمكانية طلب تجهيزها من الصيدلية</p>
               </div>
               <span class="bg-sky-50 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-lg">معتمدة</span>
             </div>
@@ -543,7 +667,7 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 6: STAFF & ADMIN PORTAL (PROTECTED) ==================== -->
+    <!-- ==================== VIEW 7: STAFF & ADMIN PORTAL (PROTECTED) ==================== -->
     <section id="view-admin" class="view-section hidden py-8 px-4">
       <div class="max-w-7xl mx-auto space-y-6">
 
@@ -563,9 +687,12 @@
                 <h2 class="text-2xl font-black text-slate-900" id="staffPortalTitle">لوحة إدارة المجمع الطبي</h2>
                 <span id="staffRoleBadge" class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-0.5 rounded-full border border-amber-300">صلاحية الإدارة العليا</span>
               </div>
-              <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">متابعة مواعيد المراجعين، إصدار التقارير المخبرية، وإدارة الكادر الطبي</p>
+              <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-1">متابعة مواعيد المراجعين، إصدار التقارير المخبرية والوصفات، وإدارة الكادر الطبي</p>
             </div>
             <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openIssuePrescriptionModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-xs">
+                + كتابة وصفة طبية لمريض
+              </button>
               <button type="button" onclick="openUploadReportModal()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-xs">
                 + إصدار تقرير مختبر / أشعة لمريض
               </button>
@@ -768,6 +895,63 @@
     </div>
   </div>
 
+  <!-- 7. Issue Prescription Modal (Doctor/Admin Only) -->
+  <div id="issuePrescriptionModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-black text-slate-900 mb-1">إصدار وصفة طبية إلكترونية</h3>
+      <p class="text-xs text-slate-500 mb-4 font-semibold">تضاف مباشرة إلى ملف المريض وصيدلية المجمع</p>
+      <form onsubmit="submitNewPrescription(event)" class="space-y-3">
+        <div>
+          <label for="newRxDrug" class="block text-xs font-bold text-slate-700 mb-1">اسم الدواء والتركيز *</label>
+          <input type="text" id="newRxDrug" required placeholder="مثال: Amoxicillin 500mg" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label for="newRxDose" class="block text-xs font-bold text-slate-700 mb-1">الجرعة وطريقة الاستخدام *</label>
+          <input type="text" id="newRxDose" required placeholder="مثال: كبسولة كل 8 ساعات بعد الأكل" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label for="newRxDuration" class="block text-xs font-bold text-slate-700 mb-1">مدة العلاج *</label>
+          <input type="text" id="newRxDuration" value="لمدة 7 أيام" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-sm">اعتماد الوصفة</button>
+          <button type="button" onclick="closeModal('issuePrescriptionModal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. Emergency Ambulance & Urgent Triage Modal -->
+  <div id="emergencyModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-500">
+      <div class="flex items-center gap-3 pb-3 border-b border-slate-200 mb-4">
+        <div class="w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-black text-xl">!</div>
+        <div>
+          <h3 class="text-lg font-black text-rose-900">وحدة الطوارئ والإسعاف السريع 24/7</h3>
+          <p class="text-xs text-slate-500 font-semibold">خط الطوارئ المباشر: <strong class="ltr text-rose-600">779020100</strong></p>
+        </div>
+      </div>
+      <form onsubmit="submitEmergencyRequest(event)" class="space-y-3">
+        <div>
+          <label for="emgName" class="block text-xs font-bold text-slate-700 mb-1">اسم المبلغ أو المريض *</label>
+          <input type="text" id="emgName" required placeholder="أدخل الاسم" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label for="emgPhone" class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف للتواصل الفوري *</label>
+          <input type="tel" id="emgPhone" required placeholder="77xxxxxxx" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div>
+          <label for="emgLocation" class="block text-xs font-bold text-slate-700 mb-1">الموقع أو نوع الحالة الطارئة *</label>
+          <input type="text" id="emgLocation" required placeholder="مثال: اشتباه أزمة قلبية / حادث مروري - العنوان..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-black py-2.5 rounded-xl text-sm">إرسال بلاغ طوارئ فوري</button>
+          <button type="button" onclick="closeModal('emergencyModal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">إغلاق</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastNotification" class="fixed bottom-5 left-5 bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border-r-4 border-emerald-400 text-sm font-bold z-50 hidden max-w-sm"></div>
 
@@ -810,7 +994,7 @@
   <!-- APPLICATION SCRIPT -->
   <script>
     const initialData = {
-      currentRole: "patient", // strictly "patient" by default so patients CANNOT add doctors or see admin tabs
+      currentRole: "patient",
       currentUserName: "عبدالرحمن نبيل خشافة",
       departments: [
         { name: "القلب والأوعية الدموية", desc: "تخطيط القلب، الإيكو، القسطرة التشخيصية، ومتابعة ضغط الدم والشرايين", count: "4 استشاريين", color: "bg-rose-50 text-rose-600 border-rose-200" },
@@ -1047,19 +1231,22 @@
           drug: "Vitamin D3 5000 IU",
           dose: "كبسولة واحدة يومياً بعد وجبة الغداء",
           duration: "لمدة 30 يوماً",
-          doctor: "د. طارق عبدالله العولقي"
+          doctor: "د. طارق عبدالله العولقي",
+          dispensed: false
         },
         {
           drug: "Omega-3 Plus 1000mg",
           dose: "كبسولة واحدة يومياً مساءً",
           duration: "لمدة 60 يوماً",
-          doctor: "د. سامي عبدالكريم المقطري"
+          doctor: "د. سامي عبدالكريم المقطري",
+          dispensed: false
         },
         {
           drug: "Pantoprazole 40mg",
           dose: "قرص واحد قبل الإفطار بنصف ساعة عند اللزوم",
           duration: "لمدة 14 يوماً",
-          doctor: "د. طارق عبدالله العولقي"
+          doctor: "د. طارق عبدالله العولقي",
+          dispensed: false
         }
       ]
     };
@@ -1068,7 +1255,7 @@
 
     function loadState() {
       try {
-        const saved = localStorage.getItem("reaya_medical_portal_v2");
+        const saved = localStorage.getItem("reaya_medical_portal_v3");
         if (saved) {
           const parsed = JSON.parse(saved);
           if (!parsed.currentRole) parsed.currentRole = "patient";
@@ -1080,7 +1267,7 @@
 
     function saveState() {
       try {
-        localStorage.setItem("reaya_medical_portal_v2", JSON.stringify(state));
+        localStorage.setItem("reaya_medical_portal_v3", JSON.stringify(state));
       } catch (e) {}
     }
 
@@ -1106,7 +1293,6 @@
       const adminCurrentRoleText = document.getElementById("adminCurrentRoleText");
 
       if (role === "patient") {
-        // Patient CANNOT see the Admin/Staff tab and CANNOT add doctors or issue lab reports
         navStaffTab.classList.add("hidden");
         roleBadgeTop.textContent = "حساب مراجع (مريض): " + state.currentUserName;
         roleBadgeTop.className = "bg-slate-800 text-sky-300 border border-slate-700 px-2.5 py-0.5 rounded-full font-bold text-[11px]";
@@ -1119,7 +1305,6 @@
         roleBadgeTop.className = "bg-emerald-900/80 text-emerald-200 border border-emerald-600 px-2.5 py-0.5 rounded-full font-bold text-[11px]";
         adminDeniedBox.classList.add("hidden");
         adminAuthContent.classList.remove("hidden");
-        // Doctors can manage appointments and issue reports, but CANNOT add new doctors to the hospital
         btnAddDoctorAdminOnly.classList.add("hidden");
         staffPortalTitle.textContent = "بوابة الطبيب الاستشاري المعالج";
         staffRoleBadge.textContent = "صلاحية طبيب (بدون إضافة أطباء)";
@@ -1152,6 +1337,89 @@
         btn.classList.toggle("nav-active", btn.getAttribute("data-view") === viewName);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function lookupTicketStatus() {
+      const q = (document.getElementById("homeTicketLookupInput").value || "").trim().toLowerCase();
+      const box = document.getElementById("homeTicketLookupResult");
+      if (!q) return;
+      const found = state.bookings.find(function (b) {
+        return b.ref.toLowerCase() === q || b.phone.indexOf(q) !== -1;
+      });
+      box.classList.remove("hidden");
+      if (found) {
+        box.innerHTML =
+          '<div><strong>التذكرة <span class="ltr text-sky-700">' + found.ref + '</span>:</strong> المراجع ' + found.patient + ' — ' + found.doctor + ' (' + found.date + ' ' + found.time + ')</div>' +
+          '<div class="flex items-center gap-2"><span class="bg-emerald-100 text-emerald-800 text-xs font-black px-2.5 py-1 rounded-full">الحالة: ' + found.status + ' | رقم الدور بالعيادة: 3</span>' +
+          '<button type="button" onclick="viewTicketByRef(\'' + found.ref + '\')" class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-lg">طباعة التذكرة</button></div>';
+      } else {
+        box.innerHTML = '<div class="text-rose-700 font-bold">لم يتم العثور على تذكرة بهذا الرقم، تأكد من رقم المرجع مثل RY-8041.</div>';
+      }
+    }
+
+    function recommendClinicBySymptom(key) {
+      const map = {
+        chest: {
+          clinic: "القلب والأوعية الدموية",
+          urgency: "أولوية عالية",
+          advice: "نوصي بمراجعة استشاري أمراض القلب لإجراء تخطيط القلب الكهربائي (ECG) وقياس ضغط الدم والاطمئنان على الشرايين."
+        },
+        stomach: {
+          clinic: "الباطنية والجهاز الهضمي",
+          urgency: "فحص تخصصي",
+          advice: "نوصي بحجز موعد في عيادة الباطنية والجهاز الهضمي لتشخيص القولون والمعدة وإجراء فحص السكر والغدد."
+        },
+        bones: {
+          clinic: "جراحة العظام والمفاصل",
+          urgency: "فحص تخصصي",
+          advice: "نوصي بمراجعة استشاري العظام والمفاصل للفحص السريري وإجراء الأشعة السينية التشخيصية عند الحاجة."
+        },
+        child: {
+          clinic: "طب الأطفال وحديثي الولادة",
+          urgency: "رعاية أطفال",
+          advice: "نوصي بمراجعة عيادة طب الأطفال لفحص الجهاز التنفسي والحرارة ومتابعة جدول النمو والتطعيمات."
+        },
+        eyes: {
+          clinic: "طب وجراحة العيون",
+          urgency: "فحص تخصصي",
+          advice: "نوصي بمراجعة استشاري طب وجراحة العيون لفحص حدة الإبصار وقاع العين والشبكية."
+        },
+        skin: {
+          clinic: "الجلدية والتجميل والليزر",
+          urgency: "فحص تخصصي",
+          advice: "نوصي بمراجعة عيادة الجلدية والليزر لتشخيص الحساسية الجلدية ووصف العلاج الموضعي المناسب."
+        }
+      };
+      const item = map[key] || map.stomach;
+      document.getElementById("recClinicName").textContent = "عيادة " + item.clinic;
+      document.getElementById("recUrgencyBadge").textContent = item.urgency;
+      document.getElementById("recAdviceText").textContent = item.advice;
+      document.getElementById("recBookBtn").setAttribute("onclick", "filterDoctorsByDepartment('" + item.clinic + "')");
+      showToast("تم تحديد التوصية الطبية: عيادة " + item.clinic);
+    }
+
+    function calculateHealthMetrics() {
+      const w = parseFloat(document.getElementById("calcWeight").value) || 70;
+      const hCm = parseFloat(document.getElementById("calcHeight").value) || 170;
+      const g = parseFloat(document.getElementById("calcGlucose").value) || 90;
+
+      const hM = Math.max(0.5, hCm / 100);
+      const bmi = w / (hM * hM);
+      const bmiRound = bmi.toFixed(1);
+      document.getElementById("bmiValueOutput").textContent = bmiRound + " kg/m²";
+
+      let bmiLabel = "وزن مثالي وصحي";
+      if (bmi < 18.5) bmiLabel = "نحافة (أقل من المعدل الطبيعي)";
+      else if (bmi >= 25 && bmi < 30) bmiLabel = "زيادة في الوزن (ينصح بتنظيم الغذاء)";
+      else if (bmi >= 30) bmiLabel = "سمنة (ينصح بمراجعة عيادة الباطنية والتغذية)";
+      document.getElementById("bmiStatusOutput").textContent = bmiLabel;
+
+      document.getElementById("glucoseValueOutput").textContent = g + " mg/dL";
+      let gLabel = "ضمن المعدل الطبيعي (70 - 99)";
+      if (g < 70) gLabel = "انخفاض في سكر الدم (أقل من 70)";
+      else if (g >= 100 && g <= 125) gLabel = "مرحلة ما قبل السكري (ينصح بفحص التراكمي HbA1c)";
+      else if (g > 125) gLabel = "مرتفع (ينصح بمراجعة استشاري الباطنية والغدد)";
+      document.getElementById("glucoseStatusOutput").textContent = gLabel;
     }
 
     function toggleFaq(num) {
@@ -1512,18 +1780,32 @@
       }).join("");
 
       const rxContainer = document.getElementById("prescriptionsContainer");
-      rxContainer.innerHTML = state.prescriptions.map(function (rx) {
+      rxContainer.innerHTML = state.prescriptions.map(function (rx, idx) {
+        const orderBtn = rx.dispensed
+          ? '<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-lg">تم تجهيز الدواء في الصيدلية ✓</span>'
+          : '<button type="button" onclick="orderPrescriptionFromPharmacy(' + idx + ')" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">طلب صرف الدواء من الصيدلية</button>';
         return (
-          '<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1">' +
+          '<div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">' +
             '<div class="flex justify-between items-center">' +
               '<strong class="ltr text-sm text-blue-950 font-black">' + rx.drug + '</strong>' +
               '<span class="text-xs font-extrabold bg-sky-50 text-sky-700 border border-sky-200/60 px-2.5 py-0.5 rounded-full">' + rx.duration + '</span>' +
             '</div>' +
             '<p class="text-xs font-bold text-slate-700">الجرعة: ' + rx.dose + '</p>' +
-            '<p class="text-xs text-slate-500 font-semibold">بإشراف: ' + rx.doctor + '</p>' +
+            '<div class="flex flex-wrap justify-between items-center gap-2 pt-1">' +
+              '<span class="text-xs text-slate-500 font-semibold">بإشراف: ' + rx.doctor + '</span>' +
+              orderBtn +
+            '</div>' +
           '</div>'
         );
       }).join("");
+    }
+
+    function orderPrescriptionFromPharmacy(rxIndex) {
+      if (!state.prescriptions[rxIndex]) return;
+      state.prescriptions[rxIndex].dispensed = true;
+      saveState();
+      renderPortal();
+      showToast("تم إرسال طلب صرف (" + state.prescriptions[rxIndex].drug + ") إلى صيدلية المجمع.");
     }
 
     function viewLabReportDetails(repId) {
@@ -1579,7 +1861,7 @@
         id: newId,
         title: title,
         category: category,
-        date: "2026-12-05",
+        date: "2026-12-06",
         doctor: state.currentUserName,
         status: "معتمد",
         summary: summary
@@ -1589,6 +1871,47 @@
       renderPortal();
       renderAdminDashboard();
       showToast("تم اعتماد التقرير الطبي (" + newId + ") وإرساله لملف المريض.");
+    }
+
+    function openIssuePrescriptionModal() {
+      if (state.currentRole === "patient") {
+        showToast("عذراً، كتابة الوصفات الطبية متاحة للأطباء فقط.");
+        return;
+      }
+      openModal("issuePrescriptionModal");
+    }
+
+    function submitNewPrescription(e) {
+      e.preventDefault();
+      if (state.currentRole === "patient") return;
+      const drug = document.getElementById("newRxDrug").value.trim();
+      const dose = document.getElementById("newRxDose").value.trim();
+      const duration = document.getElementById("newRxDuration").value.trim();
+      if (!drug || !dose) return;
+      state.prescriptions.unshift({
+        drug: drug,
+        dose: dose,
+        duration: duration,
+        doctor: state.currentUserName,
+        dispensed: false
+      });
+      saveState();
+      closeModal("issuePrescriptionModal");
+      renderPortal();
+      showToast("تم اعتماد الوصفة الطبية (" + drug + ") وإضافتها لملف المريض.");
+    }
+
+    function openEmergencyModal() {
+      openModal("emergencyModal");
+    }
+
+    function submitEmergencyRequest(e) {
+      e.preventDefault();
+      const name = document.getElementById("emgName").value.trim();
+      const phone = document.getElementById("emgPhone").value.trim();
+      if (!name || !phone) return;
+      closeModal("emergencyModal");
+      showToast("تم استلام بلاغ الطوارئ وتوجيه فريق الإسعاف، سنتصل بك فوراً على " + phone);
     }
 
     function renderAdminDashboard() {
@@ -1749,6 +2072,7 @@
       renderPackages();
       renderPortal();
       renderAdminDashboard();
+      calculateHealthMetrics();
       updateCounters();
     });
   </script>
